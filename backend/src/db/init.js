@@ -5,13 +5,17 @@ const { TABLES } = require('./schema');
 const { seedSettings, seedAdmin, seedDemoContent } = require('./seed');
 
 async function createDatabaseIfNeeded() {
-  const connection = await mysql.createConnection({
+  const connOptions = {
     host: env.db.host,
     port: env.db.port,
     user: env.db.user,
     password: env.db.password,
     charset: 'utf8mb4',
-  });
+  };
+  if (env.db.ssl) {
+    connOptions.ssl = env.db.ssl;
+  }
+  const connection = await mysql.createConnection(connOptions);
   try {
     await connection.query(
       `CREATE DATABASE IF NOT EXISTS \`${env.db.database}\`
