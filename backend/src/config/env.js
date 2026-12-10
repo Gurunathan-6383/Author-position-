@@ -40,6 +40,7 @@ const env = {
     password: process.env.DB_PASSWORD || '',
     database: required('DB_NAME', 'author_position_booking'),
     connectionLimit: Number(process.env.DB_CONNECTION_LIMIT || 10),
+    ssl: undefined,
   },
 
   jwt: {
@@ -57,5 +58,26 @@ const env = {
 
   seedDemoData: String(process.env.SEED_DEMO_DATA || 'true').toLowerCase() !== 'false',
 };
+
+const dbSslEnabled = String(process.env.DB_SSL || '').trim().toLowerCase() === 'true';
+if (dbSslEnabled) {
+  const caPathRaw = (process.env.DB_SSL_CA || '').trim();
+  if (!caPathRaw) {
+    throw new Error('DB_SSL is true but DB_SSL_CA is missing. Set DB_SSL_CA to the filesystem path of the TiDB CA PEM certificate.');
+  }
+  const caPath = path.isAbsolute(caPathRaw) ? caPathRaw : path.resolve(__dirname, '../../', caPathRaw);
+  let ca;
+  try {
+    ca = require('fs').readFileSync(caPath);
+  } catch (error) {
+    throw new Error(
+      `Unable to read DB_SSL_CA certificate file at "${caPath}". Ensure the path is correct and the file is readable. (${error.code || error.message})`
+    );
+  }
+  if (!ca || !ca.length) {
+    throw new Error(`DB_SSL_CA certificate file at "${caPath}" is empty.`);
+  }
+  env.db.ssl = { ca };
+}
 
 module.exports = env;

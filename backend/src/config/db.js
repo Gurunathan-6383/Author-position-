@@ -1,7 +1,7 @@
 const mysql = require('mysql2/promise');
 const env = require('./env');
 
-const pool = mysql.createPool({
+const poolOptions = {
   host: env.db.host,
   port: env.db.port,
   user: env.db.user,
@@ -14,6 +14,12 @@ const pool = mysql.createPool({
   dateStrings: false,
   timezone: 'local',
   decimalNumbers: true,
-});
+};
+
+if (env.db.ssl) {
+  poolOptions.ssl = env.db.ssl;
+}
+
+const pool = mysql.createPool(poolOptions);
 
 module.exports = pool;
