@@ -133,7 +133,8 @@ export default function CategoryContentListPage({ category }) {
       const payload = {
         ...form,
         category: category.key,
-        book_name: isChapter ? (form.book_name || form.title) : (form.book_name || form.target_journal || form.title),
+        title: String(form.title || '').trim(),
+        book_name: isChapter ? String(form.book_name || '').trim() : (form.book_name || form.target_journal || form.title),
         target_journal: !isChapter ? (form.target_journal || form.publisher_name || '-') : form.target_journal,
         publication_level: !isChapter ? (form.publication_level || 'Scopus') : undefined,
         issue_type: !isChapter ? (form.issue_type || 'Regular Issue') : undefined,
@@ -192,7 +193,7 @@ export default function CategoryContentListPage({ category }) {
         <form onSubmit={onSearch} className="flex w-full max-w-md gap-2">
           <div className="relative flex-1">
             <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#666666]" />
-            <input className="input pl-9" placeholder="Search by title or publisher..." value={search} onChange={(e) => setSearch(e.target.value)} />
+            <input className="input pl-9" placeholder={isChapter ? 'Search by chapter name, book, or publisher...' : 'Search by title or publisher...'} value={search} onChange={(e) => setSearch(e.target.value)} />
           </div>
           <button type="submit" className="btn btn-outline">Search</button>
         </form>
@@ -210,7 +211,7 @@ export default function CategoryContentListPage({ category }) {
             <table className="min-w-full text-sm">
               <thead>
                 <tr className="border-b border-[#E5E0D8] bg-[#FAF8F4] text-left">
-                  <th className="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-[#666666]">Title</th>
+                  <th className="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-[#666666]">{isChapter ? 'Chapter Name' : 'Title'}</th>
                   <th className="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-[#666666]">{isChapter ? 'Publisher / Book' : 'Publisher / Journal'}</th>
                   <th className="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-[#666666]">Positions</th>
                   <th className="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-[#666666]">Status</th>
@@ -269,7 +270,11 @@ export default function CategoryContentListPage({ category }) {
                     </label>
                     <label className="block">
                       <span className="label">Book Name <span className="text-red-600">*</span></span>
-                      <input className="input" value={form.title} onChange={(e) => { setField('title', e.target.value); if (!form.book_name) setField('book_name', e.target.value); }} required />
+                      <input className="input" value={form.book_name} onChange={(e) => setField('book_name', e.target.value)} required />
+                    </label>
+                    <label className="block md:col-span-2">
+                      <span className="label">Chapter Name <span className="text-red-600">*</span></span>
+                      <input className="input" value={form.title} onChange={(e) => setField('title', e.target.value)} required />
                     </label>
                     <label className="block">
                       <span className="label">Acceptance Duration <span className="text-red-600">*</span></span>
@@ -284,7 +289,7 @@ export default function CategoryContentListPage({ category }) {
                       <input className="input" value={form.indexing_duration} onChange={(e) => setField('indexing_duration', e.target.value)} placeholder="e.g. 2-3 months" />
                     </label>
                     <label className="block">
-                      <span className="label">Indexing</span>
+                      <span className="label">Indexing – Scopus</span>
                       <input className="input" value={form.indexing} onChange={(e) => setField('indexing', e.target.value)} placeholder="Scopus" />
                     </label>
                   </>

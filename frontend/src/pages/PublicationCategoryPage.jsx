@@ -111,17 +111,34 @@ export default function PublicationCategoryPage({ category }) {
                   <h2 className="mt-4 font-display text-[22px] font-semibold leading-snug text-[#111111]">
                     {item.title}
                   </h2>
-                  <p className="mt-2 text-[14px] text-[#444444]">
-                    {item.publisher_name || item.book_name || item.target_journal || 'Details available on request'}
-                  </p>
+                  {!category.isBookChapter ? (
+                    <p className="mt-2 text-[14px] text-[#444444]">
+                      {item.publisher_name || item.book_name || item.target_journal || 'Details available on request'}
+                    </p>
+                  ) : null}
 
                   <div className="mt-5 space-y-2 text-[13px] text-[#444444]">
-                    {item.indexing ? <p><span className="font-semibold text-[#171717]">Indexing:</span> {item.indexing}{item.quartile ? ` (${item.quartile})` : ''}</p> : null}
-                    {item.publication_level ? <p><span className="font-semibold text-[#171717]">Level:</span> {item.publication_level}</p> : null}
-                    {item.acceptance_duration ? <p><span className="font-semibold text-[#171717]">Acceptance:</span> {item.acceptance_duration}</p> : null}
-                    {item.publication_duration ? <p><span className="font-semibold text-[#171717]">Publication:</span> {item.publication_duration}</p> : null}
-                    {item.indexing_duration ? <p><span className="font-semibold text-[#171717]">Indexing duration:</span> {item.indexing_duration}</p> : null}
-                    <p><span className="font-semibold text-[#171717]">From:</span> {formatFee(item.from_price, settings.currency_symbol || '₹')}</p>
+                    {category.isBookChapter ? (
+                      <>
+                        <p><span className="font-semibold text-[#171717]">Book Publisher:</span> {item.publisher_name || '-'}</p>
+                        <p><span className="font-semibold text-[#171717]">Book Name:</span> {item.book_name || '-'}</p>
+                        <p><span className="font-semibold text-[#171717]">Chapter Name:</span> {item.title || '-'}</p>
+                        <p><span className="font-semibold text-[#171717]">Acceptance Duration:</span> {item.acceptance_duration || '-'}</p>
+                        <p><span className="font-semibold text-[#171717]">Publication Duration:</span> {item.publication_duration || '-'}</p>
+                        <p><span className="font-semibold text-[#171717]">Indexing Duration:</span> {item.indexing_duration || '-'}</p>
+                        <p><span className="font-semibold text-[#171717]">Indexing:</span> {item.indexing || '-'}</p>
+                        {item.description ? <p><span className="font-semibold text-[#171717]">Description / Notes:</span> {item.description}</p> : null}
+                      </>
+                    ) : (
+                      <>
+                        {item.indexing ? <p><span className="font-semibold text-[#171717]">Indexing:</span> {item.indexing}{item.quartile ? ` (${item.quartile})` : ''}</p> : null}
+                        {item.publication_level ? <p><span className="font-semibold text-[#171717]">Level:</span> {item.publication_level}</p> : null}
+                        {item.acceptance_duration ? <p><span className="font-semibold text-[#171717]">Acceptance:</span> {item.acceptance_duration}</p> : null}
+                        {item.publication_duration ? <p><span className="font-semibold text-[#171717]">Publication:</span> {item.publication_duration}</p> : null}
+                        {item.indexing_duration ? <p><span className="font-semibold text-[#171717]">Indexing duration:</span> {item.indexing_duration}</p> : null}
+                      </>
+                    )}
+                    <p><span className="font-semibold text-[#171717]">From:</span> {formatFee(item.from_price, settings.currency_symbol || '?')}</p>
                   </div>
 
                   <div className="mt-6 flex flex-wrap gap-2">

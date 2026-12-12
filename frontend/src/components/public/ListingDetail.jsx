@@ -62,12 +62,13 @@ export default function ListingDetail({ type, categoryConfig }) {
 
   const details = isChapter
     ? [
-        ['Book Publisher', listing.publisher_name || listing.book_name || '—'],
-        ['Book Name', listing.book_name || listing.title || '—'],
-        ['Indexing', listing.indexing || '—'],
-        ['Acceptance Duration', listing.acceptance_duration || '—'],
-        ['Publication Duration', listing.publication_duration || '—'],
-        ['Indexing Duration', listing.indexing_duration || '—'],
+        ['Book Publisher', listing.publisher_name || '-'],
+        ['Book Name', listing.book_name || '-'],
+        ['Chapter Name', listing.title || '-'],
+        ['Acceptance Duration', listing.acceptance_duration || '-'],
+        ['Publication Duration', listing.publication_duration || '-'],
+        ['Indexing Duration', listing.indexing_duration || '-'],
+        ['Indexing', listing.indexing || '-'],
       ]
     : [
         ['Category', config.label],

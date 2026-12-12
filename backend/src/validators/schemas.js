@@ -55,9 +55,9 @@ const authorSchema = z.object({
 const authorsSchema = z.array(authorSchema).max(100).optional().default([]);
 
 const chapterSchema = z.object({
-  title: z.string().trim().min(3, 'Book name/title must be at least 3 characters').max(300),
+  title: z.string().trim().min(3, 'Chapter name must be at least 3 characters').max(300),
   publisher_name: z.string().trim().min(2, 'Book publisher is required').max(300),
-  book_name: z.string().trim().max(300).optional().default(''),
+  book_name: z.string().trim().min(2, 'Book name is required').max(300),
   chapter_link: optionalUrl,
   indexing: z.string().trim().min(1, 'Indexing is required').max(120).default('Scopus'),
   quartile: quartileSchema,
