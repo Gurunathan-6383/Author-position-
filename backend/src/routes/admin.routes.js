@@ -15,6 +15,7 @@ const {
 const auth = require('../controllers/authController');
 const { createBookChapterController, createCategoryPublicationController } = require('../controllers/contentController');
 const enquiries = require('../controllers/enquiryController');
+const enquiryExport = require('../controllers/enquiryExportController');
 const settings = require('../controllers/settingsController');
 const contact = require('../controllers/contactController');
 const dashboard = require('../controllers/dashboardController');
@@ -56,6 +57,8 @@ router.put('/research-papers/:id', validate(categoryPublicationSchema), publicat
 router.delete('/research-papers/:id', publications.remove);
 router.patch('/research-papers/:id/positions/:positionId', validate(positionStatusSchema), publications.updatePositionStatus);
 
+router.get('/enquiries/unread-count', enquiries.unreadCount);
+router.get('/enquiries/export', enquiryExport.exportEnquiries);
 router.get('/enquiries', enquiries.list);
 router.get('/enquiries/:id', enquiries.getOne);
 router.patch('/enquiries/:id/status', validate(enquiryActionSchema), enquiries.updateStatus);

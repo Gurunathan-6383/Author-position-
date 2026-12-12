@@ -211,8 +211,8 @@ const createEnquiry = asyncHandler(async (req, res) => {
              book_chapter_position_id, research_paper_position_id, position_lock_key,
              title_snapshot, subtitle_snapshot, position_label, position_number, price_at_enquiry,
              full_name, email, mobile, whatsapp, college, department, designation,
-             additional_requirements, status)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')`,
+             additional_requirements, status, is_read)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', 0)`,
           [enquiryCode, payload.publication_type, isChapter ? payload.listing_id : null, isChapter ? null : payload.listing_id,
             isChapter ? position.id : null, isChapter ? null : position.id, lockKey, listing.title, listing.subtitle || '',
             position.position_label, position.position_number, Number(position.price), payload.full_name, payload.email, payload.mobile,

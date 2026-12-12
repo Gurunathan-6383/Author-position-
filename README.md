@@ -1,4 +1,4 @@
-# AuthorPosition — Author Position Booking
+﻿# AuthorPosition â€” Author Position Booking
 
 A complete research-publication booking website for selling named author positions in book
 chapters and journal papers. The public catalogue shows live availability from MySQL, clients
@@ -19,7 +19,7 @@ discussed directly with the editorial desk only after the manuscript is accepted
 | Database  | MySQL / MariaDB (XAMPP-friendly), InnoDB, utf8mb4                           |
 | Security  | JWT bearer auth, bcrypt password hashing, Helmet, CORS allow-list, rate limits |
 
-Default ports: **frontend `5173`**, **backend `4001`**.
+Default ports: **frontend `5174`**, **backend `4001`**.
 
 ---
 
@@ -27,13 +27,13 @@ Default ports: **frontend `5173`**, **backend `4001`**.
 
 ### Public website (exactly four navigation pages)
 
-1. **Home** — live catalogue summary, open-position board, latest research titles, publishing routes.
-2. **Book Chapters** — searchable/filterable cards with book name, indexing, quartile, acceptance
+1. **Home** â€” live catalogue summary, open-position board, latest research titles, publishing routes.
+2. **Book Chapters** â€” searchable/filterable cards with book name, indexing, quartile, acceptance
    and publication durations, payment terms, publisher link, position-wise prices and live status.
-3. **Research Paper Titles** — cards with publication level, issue type, target journal, journal link,
+3. **Research Paper Titles** â€” cards with publication level, issue type, target journal, journal link,
    quartiles, durations, per-position prices and live availability. Filters cover level, quartile,
    issue type and search.
-4. **Contact Us** — company details, click-to-call, WhatsApp, map link and a validated contact form.
+4. **Contact Us** â€” company details, click-to-call, WhatsApp, map link and a validated contact form.
 
 Each listing has a detail page with every author position, its price and status
 (**Available / On hold / Filled**). Only available positions can be selected for an enquiry.
@@ -45,7 +45,7 @@ Reserved positions stay visible for transparency but cannot be double-booked.
   author position, position price and additional requirements.
 - Server generates a unique reference such as `APB-261209-3205`; the success screen shows the
   reference, position, price and pending status and can share it on WhatsApp.
-- Statuses: `pending → approved → booked`; pending or approved enquiries can be `rejected`.
+- Statuses: `pending â†’ approved â†’ booked`; pending or approved enquiries can be `rejected`.
 - Submitting an enquiry locks the position as `pending` inside a database transaction.
 - **Approve** marks the position `booked` and holds it for the client.
 - **Reject** releases the position back to `available`.
@@ -61,7 +61,7 @@ Reserved positions stay visible for transparency but cannot be double-booked.
   chart, recent enquiries and contact-message summary.
 - Full CRUD for book chapters and research papers, including all five/six author positions and
   their individual prices/availability.
-- Inline position availability toggle (Available ↔ Booked offline); positions held by active
+- Inline position availability toggle (Available â†” Booked offline); positions held by active
   enquiries are locked until the enquiry is resolved.
 - Enquiry table with status tabs, search, type filter, pagination, detail drawer, status history,
   internal notes, approve/reject/mark-booked/WhatsApp/delete actions and deep links
@@ -74,7 +74,7 @@ Reserved positions stay visible for transparency but cannot be double-booked.
 ### Transparency
 
 Every listing and the enquiry confirmation state that indexing, quartiles and publication
-timelines are publisher-sourced and indicative — **not a guarantee of acceptance, publication or
+timelines are publisher-sourced and indicative â€” **not a guarantee of acceptance, publication or
 indexing**. No payment is collected online; payment happens after acceptance.
 
 ---
@@ -83,32 +83,32 @@ indexing**. No payment is collected online; payment happens after acceptance.
 
 ```
 author-position-booking/
-├── backend/
-│   ├── src/
-│   │   ├── config/          # env + MySQL pool
-│   │   ├── controllers/     # public, auth, content, enquiries, messages, settings, dashboard
-│   │   ├── db/              # schema, auto-init, seed data
-│   │   ├── middleware/      # auth, validation, rate limits, error handling
-│   │   ├── routes/          # public, auth, admin API routes
-│   │   ├── utils/           # enquiry codes, position serialisation, helpers
-│   │   ├── validators/      # Zod schemas
-│   │   ├── app.js
-│   │   └── server.js
-│   ├── .env.example
-│   └── package.json
-├── frontend/
-│   ├── src/
-│   │   ├── components/      # layout, public cards/detail/enquiry modal, admin tables/forms, UI
-│   │   ├── context/         # auth, settings, toast
-│   │   ├── hooks/           # useFetch, document title
-│   │   ├── lib/             # axios client, constants, formatting
-│   │   ├── pages/           # public pages + admin pages
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   ├── .env.example
-│   └── package.json
-├── package.json             # root convenience scripts
-└── README.md
+â”œâ”€â”€ backend/
+â”‚   â”œâ”€â”€ src/
+â”‚   â”‚   â”œâ”€â”€ config/          # env + MySQL pool
+â”‚   â”‚   â”œâ”€â”€ controllers/     # public, auth, content, enquiries, messages, settings, dashboard
+â”‚   â”‚   â”œâ”€â”€ db/              # schema, auto-init, seed data
+â”‚   â”‚   â”œâ”€â”€ middleware/      # auth, validation, rate limits, error handling
+â”‚   â”‚   â”œâ”€â”€ routes/          # public, auth, admin API routes
+â”‚   â”‚   â”œâ”€â”€ utils/           # enquiry codes, position serialisation, helpers
+â”‚   â”‚   â”œâ”€â”€ validators/      # Zod schemas
+â”‚   â”‚   â”œâ”€â”€ app.js
+â”‚   â”‚   â””â”€â”€ server.js
+â”‚   â”œâ”€â”€ .env.example
+â”‚   â””â”€â”€ package.json
+â”œâ”€â”€ frontend/
+â”‚   â”œâ”€â”€ src/
+â”‚   â”‚   â”œâ”€â”€ components/      # layout, public cards/detail/enquiry modal, admin tables/forms, UI
+â”‚   â”‚   â”œâ”€â”€ context/         # auth, settings, toast
+â”‚   â”‚   â”œâ”€â”€ hooks/           # useFetch, document title
+â”‚   â”‚   â”œâ”€â”€ lib/             # axios client, constants, formatting
+â”‚   â”‚   â”œâ”€â”€ pages/           # public pages + admin pages
+â”‚   â”‚   â”œâ”€â”€ App.jsx
+â”‚   â”‚   â””â”€â”€ main.jsx
+â”‚   â”œâ”€â”€ .env.example
+â”‚   â””â”€â”€ package.json
+â”œâ”€â”€ package.json             # root convenience scripts
+â””â”€â”€ README.md
 ```
 
 ---
@@ -116,8 +116,8 @@ author-position-booking/
 ## Prerequisites
 
 - **Node.js 18 or newer** (npm included).
-- **MySQL 5.7+/MariaDB 10.3+** — XAMPP on Windows is supported and assumed by the examples.
-- Ports **3306** (MySQL), **4001** (API) and **5173** (web) available.
+- **MySQL 5.7+/MariaDB 10.3+** â€” XAMPP on Windows is supported and assumed by the examples.
+- Ports **3306** (MySQL), **4001** (API) and **5174** (web) available.
 
 ---
 
@@ -156,7 +156,7 @@ npm run install:all
 npm run dev
 ```
 
-This runs the API on `http://localhost:4001` and Vite on `http://localhost:5173`.
+This runs the API on `http://localhost:4001` and Vite on `http://localhost:5174`.
 
 You can also run them separately:
 
@@ -167,8 +167,8 @@ npm run dev:frontend   # web only
 
 ### 5. Open the site
 
-- Public website: <http://localhost:5173>
-- Admin console: <http://localhost:5173/admin/login>
+- Public website: <http://localhost:5174>
+- Admin console: <http://localhost:5174/admin/login>
 - API health: <http://localhost:4001/api/health>
 
 ### Default administrator
@@ -179,7 +179,7 @@ Password: Admin@123
 ```
 
 These values come from `backend\.env` (`ADMIN_EMAIL`, `ADMIN_PASSWORD`) and are created only when
-the `admins` table is empty. Change the password from **Website Settings → Administrator
+the `admins` table is empty. Change the password from **Website Settings â†’ Administrator
 password** after the first login.
 
 ---
@@ -212,7 +212,7 @@ Tables: `admins`, `book_chapters`, `book_chapter_positions`, `research_papers`,
 | `npm run install:all`  | Install backend and frontend dependencies               |
 | `npm run dev`          | Run backend (`nodemon`-style watch) and frontend together |
 | `npm run dev:backend`  | Run the API on port 4001                                |
-| `npm run dev:frontend` | Run Vite on port 5173                                   |
+| `npm run dev:frontend` | Run Vite on port 5174                                   |
 | `npm start`            | Run the backend only                                    |
 | `npm run build`        | Build the frontend for production                       |
 | `npm run db:init`      | Create/initialise the schema and seed data manually      |
@@ -305,7 +305,7 @@ Backend (`backend\.env`):
 | Variable | Default | Notes |
 | -------- | ------- | ----- |
 | `PORT` | `4001` | API port |
-| `CORS_ORIGIN` | `http://localhost:5173` | Comma-separated allow-list |
+| `CORS_ORIGIN` | `http://localhost:5174` | Comma-separated allow-list |
 | `DB_HOST` / `DB_PORT` | `127.0.0.1` / `3306` | MySQL connection |
 | `DB_USER` / `DB_PASSWORD` | `root` / empty | XAMPP defaults |
 | `DB_NAME` | `author_position_booking` | Auto-created |
@@ -319,7 +319,7 @@ Frontend (`frontend\.env`, optional): `VITE_API_BASE_URL=/api` (the default Vite
 `/api` to `http://localhost:4001`).
 
 Runtime content (contact details, homepage copy, disclaimers, currency symbol) is edited from
-**Admin → Website Settings** and read by the public site from MySQL.
+**Admin â†’ Website Settings** and read by the public site from MySQL.
 
 ---
 
@@ -343,7 +343,7 @@ Runtime content (contact details, homepage copy, disclaimers, currency symbol) i
 | ------- | --- |
 | `The database is not reachable` / `ECONNREFUSED 127.0.0.1:3306` | Start MySQL in XAMPP; confirm the port and credentials in `backend\.env`. |
 | `Port 4001 is already in use` | Stop the process using 4001 or change `PORT`; do not run two API instances. |
-| `Port 5173 is already in use` | Stop the other Vite process; Vite will otherwise offer another port. |
+| `Port 5174 is already in use` | Stop the other Vite process; Vite will otherwise offer another port. |
 | Login returns 401 | Check the seeded credentials, or reset the admin password via the database/env on a fresh install. |
 | Empty catalogue but demo content expected | Demo content seeds only when tables are empty and `SEED_DEMO_DATA=true`. Run `npm run db:init` after checking the setting. |
 | Browser shows stale admin data | Reload; content pages fetch live data on navigation. Check `/api/health` first. |

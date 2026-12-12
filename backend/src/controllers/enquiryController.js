@@ -6,7 +6,7 @@ const { contentConfig } = require('../utils/content');
 const ENQUIRY_FIELDS = `e.id, e.enquiry_code, e.publication_type, e.book_chapter_id, e.research_paper_id,
   e.book_chapter_position_id, e.research_paper_position_id, e.title_snapshot, e.subtitle_snapshot,
   e.position_label, e.position_number, e.price_at_enquiry, e.full_name, e.email, e.mobile, e.whatsapp,
-  e.college, e.department, e.designation, e.additional_requirements, e.status, e.admin_note,
+  e.college, e.department, e.designation, e.additional_requirements, e.status, e.is_read, e.admin_note,
   e.reviewed_by_admin_id, e.reviewed_at, e.booked_at, e.created_at, e.updated_at`;
 
 async function releasePosition(connection, enquiry) {
@@ -74,6 +74,8 @@ const list = asyncHandler(async (req, res) => {
     counts[row.status] = Number(row.total);
     counts.total += Number(row.total);
   }
+  const [[unreadRow]] = await pool.query(`SELECT COUNT(*) AS unread FROM client_enquiries WHERE is_read = 0`);
+  counts.unread = Number(unreadRow?.unread || 0);
 
   res.json({
     data: rows,
@@ -99,6 +101,12 @@ const getOne = asyncHandler(async (req, res) => {
     [id]
   );
   if (!rows.length) throw ApiError.notFound('Enquiry not found');
+
+  // Mark as read when admin views the enquiry (notification cleared).
+  if (Number(rows[0].is_read) === 0) {
+    await pool.query(`UPDATE client_enquiries SET is_read = 1 WHERE id = ? AND is_read = 0`, [id]);
+    rows[0].is_read = 1;
+  }
 
   const [history] = await pool.query(
     `SELECT id, from_status, to_status, note, changed_by_name, created_at
@@ -227,6 +235,11 @@ const updateStatus = asyncHandler(async (req, res) => {
   }
 });
 
+const unreadCount = asyncHandler(async (_req, res) => {
+  const [[row]] = await pool.query(`SELECT COUNT(*) AS unread FROM client_enquiries WHERE is_read = 0`);
+  res.json({ data: { unread: Number(row?.unread || 0) } });
+});
+
 const remove = asyncHandler(async (req, res) => {
   const id = Number.parseInt(req.params.id, 10);
   if (!Number.isInteger(id) || id < 1) throw ApiError.badRequest('Invalid enquiry id');
@@ -257,4 +270,4 @@ const remove = asyncHandler(async (req, res) => {
   }
 });
 
-module.exports = { list, getOne, updateStatus, remove };
+module.exports = { list, getOne, updateStatus, remove, unreadCount };

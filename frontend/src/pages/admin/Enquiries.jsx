@@ -8,7 +8,9 @@ import {
   Check,
   ClipboardList,
   Clock3,
+  Download,
   Eye,
+  FileSpreadsheet,
   FileText,
   History,
   Mail,
@@ -86,6 +88,14 @@ export default function AdminEnquiries({ bookingsOnly = false }) {
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleteLoading, setDeleteLoading] = useState(false);
 
+  const [exportOpen, setExportOpen] = useState(false);
+  const [exportFormat, setExportFormat] = useState('xlsx');
+  const [exportAll, setExportAll] = useState(true);
+  const [exportFrom, setExportFrom] = useState('');
+  const [exportTo, setExportTo] = useState('');
+  const [exportLoading, setExportLoading] = useState(false);
+  const [exportError, setExportError] = useState('');
+
   useEffect(() => {
     const timer = setTimeout(() => setDebouncedSearch(search.trim()), 350);
     return () => clearTimeout(timer);
@@ -118,7 +128,12 @@ export default function AdminEnquiries({ bookingsOnly = false }) {
     api
       .get(`/admin/enquiries/${detailId}`)
       .then((response) => {
-        if (active) setDetail({ loading: false, data: response.data.data, error: '' });
+        if (active) {
+          setDetail({ loading: false, data: response.data.data, error: '' });
+          // Enquiry is marked read on the server when viewed; refresh list/badges.
+          refetch();
+          window.dispatchEvent(new Event('focus'));
+        }
       })
       .catch((err) => {
         if (active) setDetail({ loading: false, data: null, error: getErrorMessage(err) });
@@ -196,6 +211,68 @@ export default function AdminEnquiries({ bookingsOnly = false }) {
     );
   }
 
+  async function handleExport() {
+    setExportError('');
+    if (!exportAll) {
+      if (!exportFrom || !exportTo) {
+        setExportError('Please select both From Date and To Date, or choose "Export all enquiries".');
+        return;
+      }
+      if (exportFrom > exportTo) {
+        setExportError('From Date cannot be later than To Date.');
+        return;
+      }
+    }
+    setExportLoading(true);
+    try {
+      const params = {
+        format: exportFormat,
+        all: exportAll ? '1' : '0',
+        from: exportAll ? undefined : exportFrom,
+        to: exportAll ? undefined : exportTo,
+        status: status === 'all' ? undefined : status,
+        type: type === 'all' ? undefined : type,
+        search: debouncedSearch || undefined,
+      };
+      const response = await api.get('/admin/enquiries/export', {
+        params,
+        responseType: 'blob',
+      });
+      const disposition = response.headers?.['content-disposition'] || '';
+      const match = disposition.match(/filename="?([^";]+)"?/i);
+      const fallbackExt = exportFormat === 'pdf' ? 'pdf' : 'xlsx';
+      const filename = match?.[1] || `client-enquiries.${fallbackExt}`;
+      const blob = new Blob([response.data], { type: response.headers?.['content-type'] || 'application/octet-stream' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.URL.revokeObjectURL(url);
+      toast.success('Export downloaded');
+      setExportOpen(false);
+    } catch (err) {
+      // When responseType is blob, server JSON errors come as Blob
+      let message = getErrorMessage(err);
+      const data = err?.response?.data;
+      if (data instanceof Blob) {
+        try {
+          const text = await data.text();
+          const json = JSON.parse(text);
+          message = json?.error?.message || json?.message || message;
+        } catch {
+          // ignore parse error
+        }
+      }
+      setExportError(message);
+      toast.error(message);
+    } finally {
+      setExportLoading(false);
+    }
+  }
+
   const current = detail.data;
   const canApprove = current?.status === 'pending';
   const canBook = current?.status === 'approved';
@@ -226,11 +303,20 @@ export default function AdminEnquiries({ bookingsOnly = false }) {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="font-display text-2xl font-semibold text-[#111111]">{bookingsOnly ? 'Reservations / Bookings' : 'Client Enquiries'}</h1>
-        <p className="mt-1 text-[12.5px] text-muted">
-          View and manage customer enquiries, approvals, rejections, and booking confirmations.
-        </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h1 className="font-display text-2xl font-semibold text-[#111111]">{bookingsOnly ? 'Reservations / Bookings' : 'Client Enquiries'}</h1>
+          <p className="mt-1 text-[12.5px] text-muted">
+            View and manage customer enquiries, approvals, rejections, and booking confirmations.
+          </p>
+        </div>
+        <button
+          type="button"
+          className="btn btn-outline btn-sm shrink-0"
+          onClick={() => { setExportError(''); setExportOpen(true); }}
+        >
+          <Download size={15} /> Export
+        </button>
       </div>
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
@@ -343,14 +429,19 @@ export default function AdminEnquiries({ bookingsOnly = false }) {
                 {items.map((enquiry) => (
                   <tr key={enquiry.id}>
                     <td>
-                      <button
-                        type="button"
-                        onClick={() => openDetail(enquiry.id)}
-                        className="text-[11.5px] font-semibold text-[#F47721] hover:text-[#DF6417]"
-                      >
-                        {enquiry.enquiry_code}
-                      </button>
-                      <p className="mt-0.5 text-[10.5px] text-muted">{formatDate(enquiry.created_at)}</p>
+                      <div className="flex items-center gap-2">
+                        {Number(enquiry.is_read) === 0 ? <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#DC2626]" title="New enquiry" /> : null}
+                        <div>
+                          <button
+                            type="button"
+                            onClick={() => openDetail(enquiry.id)}
+                            className="text-[11.5px] font-semibold text-[#F47721] hover:text-[#DF6417]"
+                          >
+                            {enquiry.enquiry_code}
+                          </button>
+                          <p className="mt-0.5 text-[10.5px] text-muted">{formatDate(enquiry.created_at)}</p>
+                        </div>
+                      </div>
                     </td>
                     <td>
                       <p className="text-[12px] font-semibold text-ink">{enquiry.full_name}</p>
@@ -626,6 +717,81 @@ export default function AdminEnquiries({ bookingsOnly = false }) {
           </div>
         ) : null}
       </Modal>
+
+      {exportOpen ? (
+        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-[#171717]/35 p-4" role="dialog" aria-modal="true">
+          <div className="w-full max-w-xl rounded-2xl border border-[#E5E0D8] bg-white shadow-modal">
+            <div className="flex items-start justify-between gap-4 border-b border-[#E5E0D8] px-6 py-5">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#666666]">Client enquiries</p>
+                <h2 className="mt-1 font-display text-[24px] font-semibold text-[#111111]">Export enquiries</h2>
+                <p className="mt-1 text-sm text-[#444444]">Download real enquiry records as Excel or PDF.</p>
+              </div>
+              <button type="button" className="rounded-lg p-2 text-[#444444] hover:bg-[#F7F5F1]" onClick={() => !exportLoading && setExportOpen(false)} aria-label="Close"><X size={18} /></button>
+            </div>
+
+            <div className="space-y-5 px-6 py-5">
+              <div className="rounded-xl border border-[#E5E0D8] bg-[#FBF8F3] p-4">
+                <label className="flex items-center gap-3 text-sm font-medium text-[#171717]">
+                  <input type="checkbox" className="checkbox" checked={exportAll} onChange={(e) => { setExportAll(e.target.checked); setExportError(''); }} />
+                  Export all enquiries (no date filter)
+                </label>
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  <label className="block">
+                    <span className="label">From Date</span>
+                    <input type="date" className="input" value={exportFrom} onChange={(e) => { setExportFrom(e.target.value); setExportError(''); }} disabled={exportAll} />
+                  </label>
+                  <label className="block">
+                    <span className="label">To Date</span>
+                    <input type="date" className="input" value={exportTo} onChange={(e) => { setExportTo(e.target.value); setExportError(''); }} disabled={exportAll} />
+                  </label>
+                </div>
+                <p className="mt-2 text-[12px] text-[#666666]">When using a date range, both From and To dates are included.</p>
+              </div>
+
+              <div>
+                <p className="label mb-2">Export format</p>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <button
+                    type="button"
+                    onClick={() => setExportFormat('xlsx')}
+                    className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left transition ${exportFormat === 'xlsx' ? 'border-[#F47721] bg-[#FFF0E5] ring-1 ring-[#F47721]/20' : 'border-[#E5E0D8] bg-white hover:border-[#F47721]/30'}`}
+                  >
+                    <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700"><FileSpreadsheet size={20} /></span>
+                    <span>
+                      <span className="block text-sm font-semibold text-[#171717]">Excel (.xlsx)</span>
+                      <span className="block text-[12px] text-[#666666]">Formatted workbook</span>
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setExportFormat('pdf')}
+                    className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left transition ${exportFormat === 'pdf' ? 'border-[#F47721] bg-[#FFF0E5] ring-1 ring-[#F47721]/20' : 'border-[#E5E0D8] bg-white hover:border-[#F47721]/30'}`}
+                  >
+                    <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-red-50 text-red-700"><FileText size={20} /></span>
+                    <span>
+                      <span className="block text-sm font-semibold text-[#171717]">PDF (.pdf)</span>
+                      <span className="block text-[12px] text-[#666666]">Printable report</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              {(status !== 'all' || type !== 'all' || debouncedSearch) ? (
+                <p className="text-[12px] text-[#666666]">Current admin filters (status/type/search) will be applied to the export.</p>
+              ) : null}
+              {exportError ? <div className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{exportError}</div> : null}
+            </div>
+
+            <div className="flex items-center justify-end gap-3 border-t border-[#E5E0D8] px-6 py-4">
+              <button type="button" className="btn btn-outline" onClick={() => setExportOpen(false)} disabled={exportLoading}>Cancel</button>
+              <button type="button" className="btn btn-primary" onClick={handleExport} disabled={exportLoading}>
+                <Download size={15} /> {exportLoading ? 'Preparing export...' : 'Download Export'}
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
 
       <ConfirmDialog
         open={Boolean(actionState)}

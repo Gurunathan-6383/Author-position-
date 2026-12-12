@@ -1,10 +1,11 @@
 import { Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Award, BookMarked, BookOpen, CalendarCheck2, ClipboardList, FileText, LayoutDashboard, LogOut, Menu, Presentation, Settings, X } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { Award, Bell, BookMarked, BookOpen, CalendarCheck2, ClipboardList, FileText, LayoutDashboard, LogOut, Menu, Presentation, Settings, X } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
 import Logo from '../ui/Logo';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import Spinner from '../ui/Spinner';
+import api from '../../lib/api';
 import { classNames } from '../../lib/format';
 
 const NAV = [
@@ -14,10 +15,19 @@ const NAV = [
   { to: '/admin/conference-publication', label: 'Conference Publication', icon: Presentation },
   { to: '/admin/patent', label: 'Patent', icon: Award },
   { to: '/admin/book-chapters', label: 'Book Chapter (Scopus Index)', icon: BookOpen },
-  { to: '/admin/enquiries', label: 'Client Enquiries', icon: ClipboardList },
+  { to: '/admin/enquiries', label: 'Client Enquiries', icon: ClipboardList, badgeKey: 'enquiries' },
   { to: '/admin/bookings', label: 'Reservations/Bookings', icon: CalendarCheck2 },
   { to: '/admin/settings', label: 'Website Settings', icon: Settings },
 ];
+
+function Badge({ count }) {
+  if (!count || count <= 0) return null;
+  return (
+    <span className="ml-auto inline-flex min-w-[20px] h-5 items-center justify-center rounded-full bg-[#DC2626] px-1.5 text-[10px] font-bold leading-none text-white shadow-sm">
+      {count > 99 ? '99+' : count}
+    </span>
+  );
+}
 
 export default function AdminLayout() {
   const { admin, logout } = useAuth();
@@ -25,8 +35,29 @@ export default function AdminLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [unreadEnquiries, setUnreadEnquiries] = useState(0);
 
   const title = useMemo(() => NAV.find((item) => location.pathname.startsWith(item.to))?.label || 'Admin', [location.pathname]);
+
+  const fetchUnread = async () => {
+    try {
+      const res = await api.get('/admin/enquiries/unread-count');
+      setUnreadEnquiries(Number(res.data?.data?.unread || 0));
+    } catch {
+      // silent - don't break admin UI on polling failure
+    }
+  };
+
+  useEffect(() => {
+    fetchUnread();
+    const t = setInterval(fetchUnread, 15000);
+    const onFocus = () => fetchUnread();
+    window.addEventListener('focus', onFocus);
+    return () => { clearInterval(t); window.removeEventListener('focus', onFocus); };
+  }, []);
+
+  // Refresh when route changes (e.g. after viewing an enquiry)
+  useEffect(() => { fetchUnread(); }, [location.pathname, location.search]);
 
   const handleLogout = async () => {
     await logout();
@@ -44,6 +75,7 @@ export default function AdminLayout() {
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
         {NAV.map((item) => {
           const Icon = item.icon;
+          const count = item.badgeKey === 'enquiries' ? unreadEnquiries : 0;
           return (
             <NavLink
               key={item.to}
@@ -56,10 +88,12 @@ export default function AdminLayout() {
                 )
               }
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F7F5F1] text-[#F47721]">
+              <span className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-[#F7F5F1] text-[#F47721]">
                 <Icon size={16} />
+                {count > 0 ? <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-[#DC2626] ring-2 ring-white" /> : null}
               </span>
-              <span className="min-w-0">{item.label}</span>
+              <span className="min-w-0 flex-1">{item.label}</span>
+              <Badge count={count} />
             </NavLink>
           );
         })}
@@ -106,9 +140,25 @@ export default function AdminLayout() {
                 <h1 className="text-[20px] font-semibold text-[#111111]">{title}</h1>
               </div>
             </div>
-            <div className="hidden sm:block text-right">
-              <p className="text-sm font-medium text-[#171717]">{admin?.name || 'Administrator'}</p>
-              <p className="text-xs text-[#666666]">{admin?.email || ''}</p>
+            <div className="flex items-center gap-4">
+              <button
+                type="button"
+                onClick={() => { fetchUnread(); navigate('/admin/enquiries'); }}
+                className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5E0D8] bg-white text-[#444444] hover:border-[#F47721]/30 hover:text-[#F47721]"
+                aria-label={unreadEnquiries > 0 ? `${unreadEnquiries} unread enquiries` : 'Notifications'}
+                title={unreadEnquiries > 0 ? `${unreadEnquiries} unread enquiries` : 'No new enquiries'}
+              >
+                <Bell size={18} />
+                {unreadEnquiries > 0 ? (
+                  <span className="absolute -right-1.5 -top-1.5 inline-flex min-w-[20px] h-5 items-center justify-center rounded-full bg-[#DC2626] px-1 text-[10px] font-bold leading-none text-white ring-2 ring-white">
+                    {unreadEnquiries > 99 ? '99+' : unreadEnquiries}
+                  </span>
+                ) : null}
+              </button>
+              <div className="hidden sm:block text-right">
+                <p className="text-sm font-medium text-[#171717]">{admin?.name || 'Administrator'}</p>
+                <p className="text-xs text-[#666666]">{admin?.email || ''}</p>
+              </div>
             </div>
           </div>
         </header>

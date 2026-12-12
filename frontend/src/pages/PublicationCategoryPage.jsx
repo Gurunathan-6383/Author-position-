@@ -111,23 +111,27 @@ export default function PublicationCategoryPage({ category }) {
                   <h2 className="mt-4 font-display text-[22px] font-semibold leading-snug text-[#111111]">
                     {item.title}
                   </h2>
-                  {!category.isBookChapter ? (
+                  {category.isBookChapter ? (
+                    <div className="mt-3">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#666666]">BOOK PUBLISHER</p>
+                      <p className="mt-1 break-words text-[15px] font-medium leading-snug text-[#171717]">{item.publisher_name || '-'}</p>
+                    </div>
+                  ) : (
                     <p className="mt-2 text-[14px] text-[#444444]">
                       {item.publisher_name || item.book_name || item.target_journal || 'Details available on request'}
                     </p>
-                  ) : null}
+                  )}
 
                   <div className="mt-5 space-y-2 text-[13px] text-[#444444]">
                     {category.isBookChapter ? (
                       <>
-                        <p><span className="font-semibold text-[#171717]">Book Publisher:</span> {item.publisher_name || '-'}</p>
-                        <p><span className="font-semibold text-[#171717]">Book Name:</span> {item.book_name || '-'}</p>
-                        <p><span className="font-semibold text-[#171717]">Chapter Name:</span> {item.title || '-'}</p>
-                        <p><span className="font-semibold text-[#171717]">Acceptance Duration:</span> {item.acceptance_duration || '-'}</p>
-                        <p><span className="font-semibold text-[#171717]">Publication Duration:</span> {item.publication_duration || '-'}</p>
-                        <p><span className="font-semibold text-[#171717]">Indexing Duration:</span> {item.indexing_duration || '-'}</p>
                         <p><span className="font-semibold text-[#171717]">Indexing:</span> {item.indexing || '-'}</p>
-                        {item.description ? <p><span className="font-semibold text-[#171717]">Description / Notes:</span> {item.description}</p> : null}
+                        <p><span className="font-semibold text-[#171717]">Acceptance:</span> {item.acceptance_duration || '-'}</p>
+                        <p><span className="font-semibold text-[#171717]">Publication:</span> {item.publication_duration || '-'}</p>
+                        <p><span className="font-semibold text-[#171717]">Indexing Duration:</span> {item.indexing_duration || '-'}</p>
+                        <p><span className="font-semibold text-[#171717]">Book Name:</span> <span className="break-words">{item.book_name || '-'}</span></p>
+                        <p><span className="font-semibold text-[#171717]">Chapter Name:</span> <span className="break-words">{item.title || '-'}</span></p>
+                        {item.description ? <p><span className="font-semibold text-[#171717]">Description / Notes:</span> <span className="break-words">{item.description}</span></p> : null}
                       </>
                     ) : (
                       <>

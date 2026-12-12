@@ -62,7 +62,6 @@ export default function ListingDetail({ type, categoryConfig }) {
 
   const details = isChapter
     ? [
-        ['Book Publisher', listing.publisher_name || '-'],
         ['Book Name', listing.book_name || '-'],
         ['Chapter Name', listing.title || '-'],
         ['Acceptance Duration', listing.acceptance_duration || '-'],
@@ -85,7 +84,7 @@ export default function ListingDetail({ type, categoryConfig }) {
         eyebrow={config.label}
         title={listing.title}
         breadcrumb={[{ label: config.plural, to: config.publicListPath }, { label: 'Details' }]}
-        description={listing.publisher_name || listing.book_name || listing.target_journal || ''}
+        description={isChapter ? (listing.book_name || '') : (listing.publisher_name || listing.book_name || listing.target_journal || '')}
       >
         <div className="mt-5 flex flex-wrap items-center gap-2">
           <span className="badge border border-[#E5E0D8] bg-white text-[#171717] shadow-sm"><BadgeCheck size={12} className="text-[#F47721]" /> {isChapter ? (listing.indexing || 'Scopus') : (listing.publication_level || config.label)}</span>
@@ -114,13 +113,20 @@ export default function ListingDetail({ type, categoryConfig }) {
                 <span className="hidden rounded-lg bg-[#FFF0E5] p-2 text-[#F47721] sm:block">{isChapter ? <BookOpen size={18} /> : <FileText size={18} />}</span>
               </div>
 
+              {isChapter ? (
+                <div className="mt-5 rounded-xl border border-[#EFE7DA] bg-[#FBF8F3] px-4 py-3">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#666666]">BOOK PUBLISHER</p>
+                  <p className="mt-1 break-words text-[16px] font-semibold leading-snug text-[#171717]">{listing.publisher_name || '-'}</p>
+                </div>
+              ) : null}
+
               {listing.description ? <p className="mt-4 text-[14px] leading-relaxed text-[#444444]">{listing.description}</p> : null}
 
               <dl className="mt-6 grid gap-x-8 gap-y-4 border-t border-[#E5E0D8] pt-5 sm:grid-cols-2">
                 {details.map(([label, value]) => (
                   <div key={label}>
                     <dt className="text-[11px] font-bold uppercase tracking-wider text-[#666666]">{label}</dt>
-                    <dd className="mt-1 text-[14px] font-medium text-[#171717]">{value || '—'}</dd>
+                    <dd className={`mt-1 break-words text-[14px] font-medium text-[#171717] ${isChapter && label === 'Book Publisher' ? 'font-semibold' : ''}`}>{value || '-'}</dd>
                   </div>
                 ))}
               </dl>

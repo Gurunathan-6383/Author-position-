@@ -1,4 +1,4 @@
-// CORS origin parsing and validation.
+﻿// CORS origin parsing and validation.
 //
 // Allowed origins are explicit, exact origins (never a wildcard). The list is
 // built from the comma-separated CORS_ORIGIN environment variable plus the
@@ -6,9 +6,9 @@
 
 // Local Vite/dev origins. Kept for local development in every environment.
 const DEV_ORIGINS = [
-  'http://localhost:5173',
   'http://localhost:5174',
-  'http://127.0.0.1:5173',
+  'http://localhost:5174',
+  'http://127.0.0.1:5174',
   'http://127.0.0.1:5174',
 ];
 

@@ -117,6 +117,7 @@ const TABLES = [
     designation ENUM('Research Scholar', 'Student', 'Professor', 'Other') NOT NULL DEFAULT 'Research Scholar',
     additional_requirements TEXT NULL,
     status ENUM('pending', 'approved', 'rejected', 'booked') NOT NULL DEFAULT 'pending',
+    is_read TINYINT(1) NOT NULL DEFAULT 0,
     admin_note TEXT NULL,
     reviewed_by_admin_id INT UNSIGNED NULL,
     reviewed_at DATETIME NULL,
