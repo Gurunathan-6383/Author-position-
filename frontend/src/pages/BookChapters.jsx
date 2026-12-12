@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Info, RefreshCw, Search, SlidersHorizontal, X } from 'lucide-react';
 import useFetch from '../hooks/useFetch';
@@ -77,7 +77,7 @@ export default function BookChapters() {
   }
 
   return (
-    <div>
+    <div className="bg-[#F1EEE8]">
       <PageHero
         eyebrow="Book chapter opportunities"
         title="Contributed chapters in edited research volumes."
@@ -85,21 +85,21 @@ export default function BookChapters() {
         breadcrumb={[{ label: 'Book Chapters' }]}
       >
         <div className="mt-6 flex flex-wrap items-center gap-2 text-[11px]">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[#D1D1D1]">
-            <span className="h-1.5 w-1.5 rounded-full bg-gold" /> Available
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2.5 py-1 text-muted shadow-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Available
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[#D1D1D1]">
-            <span className="h-1.5 w-1.5 rounded-full bg-royal-300" /> On hold
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2.5 py-1 text-muted shadow-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-400" /> On hold
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[#D1D1D1]">
-            <span className="h-1.5 w-1.5 rounded-full bg-white/40" /> Filled
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2.5 py-1 text-muted shadow-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#CFC7BC]" /> Filled
           </span>
-          <span className="ml-1 text-[#B8B8B8]">Payment after acceptance · per-position pricing</span>
+          <span className="ml-1 text-muted">Payment after acceptance Â· per-position pricing</span>
         </div>
       </PageHero>
 
       <div className="container-x py-9 sm:py-12">
-        <div className="flex flex-col gap-4 rounded-2xl border border-line bg-[#242229] p-4 shadow-card sm:p-5">
+        <div className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-4 shadow-card sm:p-5">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="relative w-full lg:max-w-md">
               <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
@@ -107,7 +107,7 @@ export default function BookChapters() {
                 type="search"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search by chapter title or book name…"
+                placeholder="Search by chapter title or book nameâ€¦"
                 className="input pl-10"
                 aria-label="Search book chapters"
               />
@@ -152,7 +152,7 @@ export default function BookChapters() {
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs text-muted">
             <span>
               {loading ? (
-                <span className="inline-flex items-center gap-2"><Spinner size={13} /> Loading catalogue…</span>
+                <span className="inline-flex items-center gap-2"><Spinner size={13} /> Loading catalogueâ€¦</span>
               ) : (
                 <>
                   <strong className="font-semibold text-ink">{meta.total}</strong> book chapter
@@ -212,12 +212,12 @@ export default function BookChapters() {
           </div>
         )}
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-[#242229] p-6 shadow-card sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-white p-6 shadow-card sm:flex-row sm:items-center">
           <div>
-            <h2 className="font-display text-lg font-semibold text-white">Looking for a specific research area?</h2>
+            <h2 className="font-display text-lg font-semibold text-navy-900">Looking for a specific research area?</h2>
             <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-muted">
               Tell us your discipline and preferred indexing. We can share relevant upcoming chapters and the latest
-              position availability, with the publisher’s current timelines.
+              position availability, with the publisherâ€™s current timelines.
             </p>
           </div>
           <Link to="/contact" className="btn btn-primary btn-sm shrink-0">
@@ -228,3 +228,4 @@ export default function BookChapters() {
     </div>
   );
 }
+

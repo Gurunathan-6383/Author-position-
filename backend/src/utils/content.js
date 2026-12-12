@@ -11,7 +11,18 @@ const POSITION_LABELS = [
 
 const POSITION_STATUSES = ['available', 'pending', 'booked'];
 
-function positionLabel(number) {
+const CATEGORY_META = {
+  journal_publication: { key: 'journal_publication', label: 'Journal Publication', shortLabel: 'Journal', publicationType: 'research_paper' },
+  book_isbn_publication: { key: 'book_isbn_publication', label: 'Book ISBN Publication', shortLabel: 'Book ISBN', publicationType: 'research_paper' },
+  conference_publication: { key: 'conference_publication', label: 'Conference Publication', shortLabel: 'Conference', publicationType: 'research_paper' },
+  patent: { key: 'patent', label: 'Patent', shortLabel: 'Patent', publicationType: 'research_paper' },
+  book_chapter_scopus: { key: 'book_chapter_scopus', label: 'Book Chapter (Scopus Index)', shortLabel: 'Book Chapter', publicationType: 'book_chapter' },
+};
+
+const RESEARCH_CATEGORIES = ['journal_publication', 'book_isbn_publication', 'conference_publication', 'patent'];
+
+function positionLabel(number, custom) {
+  if (custom && String(custom).trim()) return String(custom).trim();
   return POSITION_LABELS[number - 1] || `Author ${number}`;
 }
 
@@ -29,7 +40,8 @@ const CONTENT_TYPES = {
     foreignKey: 'book_chapter_id',
     lockPrefix: 'bcpos',
     positionColumn: 'book_chapter_position_id',
-    maxPositions: 5,
+    maxPositions: 50,
+    category: 'book_chapter_scopus',
   },
   research_paper: {
     listingTable: 'research_papers',
@@ -37,7 +49,8 @@ const CONTENT_TYPES = {
     foreignKey: 'research_paper_id',
     lockPrefix: 'rppos',
     positionColumn: 'research_paper_position_id',
-    maxPositions: 6,
+    maxPositions: 50,
+    category: null,
   },
 };
 
@@ -49,7 +62,28 @@ function contentConfig(type) {
   return config;
 }
 
-/** Serialise positions for API responses, with derived availability flags. */
+function parseJsonArray(value) {
+  if (!value) return [];
+  if (Array.isArray(value)) return value;
+  try {
+    const parsed = JSON.parse(value);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function parseJsonObject(value) {
+  if (!value) return {};
+  if (typeof value === 'object' && !Array.isArray(value)) return value;
+  try {
+    const parsed = JSON.parse(value);
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
 function serializePositions(rows) {
   return rows.map((row) => ({
     id: row.id,
@@ -104,25 +138,35 @@ async function fetchPositionsForListings(conn, config, ids) {
 function publicListingShape(listing) {
   return {
     id: listing.id,
+    category: 'book_chapter_scopus',
+    publication_type: 'book_chapter',
     title: listing.title,
+    publisher_name: listing.publisher_name || listing.book_name || '',
     book_name: listing.book_name,
     chapter_link: listing.chapter_link,
     indexing: listing.indexing,
     quartile: listing.quartile,
     acceptance_duration: listing.acceptance_duration,
     publication_duration: listing.publication_duration,
+    indexing_duration: listing.indexing_duration || '',
     payment_terms: listing.payment_terms,
     description: listing.description,
+    authors: parseJsonArray(listing.authors_json),
     is_published: Boolean(listing.is_published),
+    is_archived: Boolean(listing.is_archived),
     created_at: listing.created_at,
     updated_at: listing.updated_at,
   };
 }
 
 function publicPaperShape(paper) {
+  const meta = parseJsonObject(paper.meta_json);
   return {
     id: paper.id,
+    category: paper.category || 'journal_publication',
+    publication_type: 'research_paper',
     title: paper.title,
+    publisher_name: paper.publisher_name || meta.publisher_name || '',
     publication_level: paper.publication_level,
     target_journal: paper.target_journal,
     journal_link: paper.journal_link,
@@ -130,9 +174,13 @@ function publicPaperShape(paper) {
     quartile: paper.quartile,
     acceptance_duration: paper.acceptance_duration,
     publication_duration: paper.publication_duration,
+    indexing_duration: meta.indexing_duration || '',
     payment_terms: paper.payment_terms,
     description: paper.description,
+    meta: meta,
+    authors: parseJsonArray(paper.authors_json),
     is_published: Boolean(paper.is_published),
+    is_archived: Boolean(paper.is_archived),
     created_at: paper.created_at,
     updated_at: paper.updated_at,
   };
@@ -141,10 +189,14 @@ function publicPaperShape(paper) {
 module.exports = {
   POSITION_LABELS,
   POSITION_STATUSES,
+  CATEGORY_META,
+  RESEARCH_CATEGORIES,
   positionLabel,
   generateEnquiryCode,
   CONTENT_TYPES,
   contentConfig,
+  parseJsonArray,
+  parseJsonObject,
   serializePositions,
   attachPositions,
   fetchPositionsForListings,

@@ -1,6 +1,5 @@
 const { ZodError } = require('zod');
 const ApiError = require('../utils/ApiError');
-
 function validate(schema, source = 'body') {
   return (req, res, next) => {
     try {
@@ -20,5 +19,4 @@ function validate(schema, source = 'body') {
     }
   };
 }
-
 module.exports = validate;

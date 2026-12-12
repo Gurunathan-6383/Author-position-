@@ -2,18 +2,18 @@ import { STATUS_META } from '../../lib/constants';
 import { classNames } from '../../lib/format';
 
 const OVERRIDES = {
-  pending: 'badge-gold',
-  approved: 'badge-royal',
-  rejected: 'badge-rose',
-  booked: 'badge-navy',
-  available: 'badge-gold',
-  new: 'badge-gold',
-  read: 'badge-royal',
-  replied: 'badge-royal',
-  published: 'badge-royal',
-  draft: 'badge-slate',
-  filled: 'badge-slate',
-  on_hold: 'badge-royal',
+  pending: 'bg-amber-50 text-amber-700 border border-amber-200',
+  approved: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+  rejected: 'bg-rose-50 text-rose-700 border border-rose-200',
+  booked: 'bg-[#FFF0E5] text-[#F47721] border border-[#F47721]/20',
+  available: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+  new: 'bg-[#FFF0E5] text-[#F47721] border border-[#F47721]/20',
+  read: 'bg-slate-100 text-slate-600 border border-slate-200',
+  replied: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+  published: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+  draft: 'bg-[#F5F3EF] text-[#4B4843] border border-[#E9E3DA]',
+  filled: 'bg-[#F5F3EF] text-[#4B4843] border border-[#E9E3DA]',
+  on_hold: 'bg-amber-50 text-amber-700 border border-amber-200',
 };
 
 const LABELS = {
@@ -33,7 +33,7 @@ const LABELS = {
 
 export default function StatusBadge({ status, label, className }) {
   const key = String(status || '').toLowerCase();
-  const tone = OVERRIDES[key] || STATUS_META[key]?.tone || 'badge-slate';
+  const tone = OVERRIDES[key] || 'bg-[#F5F3EF] text-muted border border-line';
   const text = label || LABELS[key] || STATUS_META[key]?.label || status || '—';
   return (
     <span className={classNames('badge', tone, className)}>

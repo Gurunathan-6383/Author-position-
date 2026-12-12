@@ -1,59 +1,61 @@
-/** @type {import('tailwindcss').Config} */
+﻿/** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        // Dark neutral scale built around #171717
+        // Dark charcoal scale (used for text / dark accents)
         navy: {
-          DEFAULT: '#171717',
-          50: '#F5F5F6',
-          100: '#E9E9EB',
-          200: '#D5D5D9',
-          300: '#B4B4BB',
-          400: '#8A8A93',
-          500: '#62626B',
-          600: '#45454C',
-          700: '#303035',
-          800: '#1F1F23',
-          900: '#101012',
+          DEFAULT: '#242321',
+          50: '#F7F5F2',
+          100: '#EFEAE4',
+          200: '#E3DDD5',
+          300: '#CFC7BC',
+          400: '#A8A29A',
+          500: '#77736D',
+          600: '#57534E',
+          700: '#3D3A37',
+          800: '#2D2B29',
+          900: '#171717',
         },
-        // Royal purple scale built around #A66BFF
+        // Orange scale (primary brand accent)
         royal: {
-          DEFAULT: '#A66BFF',
-          50: '#F7F1FF',
-          100: '#EFE3FF',
-          200: '#E0CBFF',
-          300: '#CBA8FF',
-          400: '#B98AFF',
-          500: '#A66BFF',
-          600: '#8F4BEA',
-          700: '#7736C9',
-          800: '#622DA5',
-          900: '#4E2583',
+          DEFAULT: '#F47721',
+          50: '#FFF7F1',
+          100: '#FFF0E5',
+          200: '#FEDCC6',
+          300: '#FDC29A',
+          400: '#F89A5A',
+          500: '#F47721',
+          600: '#DF6417',
+          700: '#C45412',
+          800: '#A34410',
+          900: '#7A320C',
         },
-        light: '#171717',
-        card: '#242229',
-        ink: '#D1D1D1',
-        muted: '#B8B8B8',
-        line: '#45404D',
-        gold: '#FFF21A',
-        sun: '#FFF21A',
+        light: '#F1EEE8',
+        card: '#FFFFFF',
+        ink: '#242321',
+        muted: '#4B4843',
+        line: '#E9E3DA',
+        gold: '#F47721',
+        sun: '#F47721',
+        cream: '#F1EEE8',
+        sand: '#E9E3DA',
       },
       fontFamily: {
         sans: ['Manrope', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
         display: ['Fraunces', 'Georgia', 'Cambria', 'serif'],
       },
       boxShadow: {
-        card: '0 1px 2px rgba(23, 23, 23, 0.04), 0 18px 40px -24px rgba(166, 107, 255, 0.32)',
-        lift: '0 4px 10px rgba(23, 23, 23, 0.05), 0 30px 60px -28px rgba(166, 107, 255, 0.45)',
-        ring: '0 0 0 4px rgba(166, 107, 255, 0.18)',
-        sun: '0 12px 28px -14px rgba(255, 242, 26, 0.85)',
+        card: '0 1px 2px rgba(36, 35, 33, 0.04), 0 10px 28px -18px rgba(36, 35, 33, 0.18)',
+        lift: '0 8px 20px rgba(36, 35, 33, 0.06), 0 24px 48px -24px rgba(244, 119, 33, 0.22)',
+        ring: '0 0 0 4px rgba(244, 119, 33, 0.14)',
+        sun: '0 10px 24px -10px rgba(244, 119, 33, 0.45)',
       },
       backgroundImage: {
-        'navy-fade': 'linear-gradient(135deg, #171717 0%, #1E1B24 50%, #2B1E44 100%)',
-        'royal-fade': 'linear-gradient(135deg, #A66BFF 0%, #7736C9 100%)',
-        'sun-fade': 'linear-gradient(135deg, #FFF21A 0%, #FFD91A 100%)',
+        'navy-fade': 'linear-gradient(180deg, #F1EEE8 0%, #F8F5F0 100%)',
+        'royal-fade': 'linear-gradient(135deg, #F47721 0%, #DF6417 100%)',
+        'sun-fade': 'linear-gradient(135deg, #F47721 0%, #F89A5A 100%)',
       },
       keyframes: {
         fadeUp: {
@@ -88,3 +90,4 @@ export default {
   },
   plugins: [],
 };
+

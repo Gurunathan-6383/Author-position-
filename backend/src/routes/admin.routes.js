@@ -1,60 +1,71 @@
-const express = require('express');
+﻿const express = require('express');
 const { authenticate } = require('../middleware/auth');
 const validate = require('../middleware/validate');
-const { createContentController } = require('../controllers/contentController');
-const enquiryController = require('../controllers/enquiryController');
-const contactController = require('../controllers/contactController');
-const settingsController = require('../controllers/settingsController');
-const dashboardController = require('../controllers/dashboardController');
+const { loginLimiter } = require('../middleware/rateLimits');
 const {
+  chapterSchema,
+  categoryPublicationSchema,
+  loginSchema,
+  passwordChangeSchema,
   enquiryActionSchema,
   positionStatusSchema,
   settingsSchema,
   messageStatusSchema,
 } = require('../validators/schemas');
+const auth = require('../controllers/authController');
+const { createBookChapterController, createCategoryPublicationController } = require('../controllers/contentController');
+const enquiries = require('../controllers/enquiryController');
+const settings = require('../controllers/settingsController');
+const contact = require('../controllers/contactController');
+const dashboard = require('../controllers/dashboardController');
 
 const router = express.Router();
+const bookChapters = createBookChapterController();
+const publications = createCategoryPublicationController();
 
-// Every route below requires a valid administrator JWT.
+router.post('/auth/login', loginLimiter, validate(loginSchema), auth.login);
 router.use(authenticate);
 
-router.get('/dashboard', dashboardController.getStats);
+router.get('/auth/me', auth.me);
+router.post('/auth/logout', (req, res) => res.json({ message: 'Logged out' }));
+router.post('/auth/change-password', validate(passwordChangeSchema), auth.changePassword);
 
-const bookChapters = createContentController('book_chapter');
+router.get('/dashboard', dashboard.overview);
+
+// Book chapters (Scopus Index) - dedicated
 router.get('/book-chapters', bookChapters.list);
-router.post('/book-chapters', bookChapters.create);
+router.post('/book-chapters', validate(chapterSchema), bookChapters.create);
 router.get('/book-chapters/:id', bookChapters.getOne);
-router.put('/book-chapters/:id', bookChapters.update);
+router.put('/book-chapters/:id', validate(chapterSchema), bookChapters.update);
 router.delete('/book-chapters/:id', bookChapters.remove);
-router.patch(
-  '/book-chapters/:id/positions/:positionId/status',
-  validate(positionStatusSchema),
-  bookChapters.updatePositionStatus
-);
+router.patch('/book-chapters/:id/positions/:positionId', validate(positionStatusSchema), bookChapters.updatePositionStatus);
 
-const researchPapers = createContentController('research_paper');
-router.get('/research-papers', researchPapers.list);
-router.post('/research-papers', researchPapers.create);
-router.get('/research-papers/:id', researchPapers.getOne);
-router.put('/research-papers/:id', researchPapers.update);
-router.delete('/research-papers/:id', researchPapers.remove);
-router.patch(
-  '/research-papers/:id/positions/:positionId/status',
-  validate(positionStatusSchema),
-  researchPapers.updatePositionStatus
-);
+// Generic category publications (journal_publication, book_isbn_publication, conference_publication, patent)
+router.get('/publications', publications.list);
+router.post('/publications', validate(categoryPublicationSchema), publications.create);
+router.get('/publications/:id', publications.getOne);
+router.put('/publications/:id', validate(categoryPublicationSchema), publications.update);
+router.delete('/publications/:id', publications.remove);
+router.patch('/publications/:id/positions/:positionId', validate(positionStatusSchema), publications.updatePositionStatus);
 
-router.get('/enquiries', enquiryController.list);
-router.get('/enquiries/:id', enquiryController.getOne);
-router.patch('/enquiries/:id/status', validate(enquiryActionSchema), enquiryController.updateStatus);
-router.delete('/enquiries/:id', enquiryController.remove);
+// Backward-compat research-paper endpoints (map to generic publications)
+router.get('/research-papers', publications.list);
+router.post('/research-papers', validate(categoryPublicationSchema), publications.create);
+router.get('/research-papers/:id', publications.getOne);
+router.put('/research-papers/:id', validate(categoryPublicationSchema), publications.update);
+router.delete('/research-papers/:id', publications.remove);
+router.patch('/research-papers/:id/positions/:positionId', validate(positionStatusSchema), publications.updatePositionStatus);
 
-router.get('/messages', contactController.listMessages);
-router.get('/messages/:id', contactController.getMessage);
-router.patch('/messages/:id', validate(messageStatusSchema), contactController.updateMessageStatus);
-router.delete('/messages/:id', contactController.deleteMessage);
+router.get('/enquiries', enquiries.list);
+router.get('/enquiries/:id', enquiries.getOne);
+router.patch('/enquiries/:id/status', validate(enquiryActionSchema), enquiries.updateStatus);
+router.delete('/enquiries/:id', enquiries.remove);
 
-router.get('/settings', settingsController.getSettings);
-router.put('/settings', validate(settingsSchema), settingsController.updateSettings);
+router.get('/settings', settings.getSettings);
+router.put('/settings', validate(settingsSchema), settings.updateSettings);
+
+router.get('/messages', contact.listMessages);
+router.patch('/messages/:id', validate(messageStatusSchema), contact.updateMessageStatus);
+router.delete('/messages/:id', contact.deleteMessage);
 
 module.exports = router;

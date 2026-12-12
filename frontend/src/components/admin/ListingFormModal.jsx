@@ -222,11 +222,11 @@ export default function ListingFormModal({ open, onClose, type, listing, onSaved
 
         <section>
           <div className="mb-3 flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#A66BFF]/15 text-royal">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFF0E5] text-[#F47721]">
               <Icon size={15} />
             </span>
             <div>
-              <h3 className="text-[13px] font-semibold text-white">Publication details</h3>
+              <h3 className="text-[13px] font-semibold text-navy-900">Publication details</h3>
               <p className="text-[11px] text-muted">These details appear on the public catalogue and detail page.</p>
             </div>
           </div>
@@ -375,7 +375,7 @@ export default function ListingFormModal({ open, onClose, type, listing, onSaved
                 onChange={(event) => update('is_published', event.target.checked)}
               />
               <span>
-                <span className="block text-[12.5px] font-semibold text-white">Publish on the public website</span>
+                <span className="block text-[12.5px] font-semibold text-navy-900">Publish on the public website</span>
                 <span className="mt-0.5 block text-[11.5px] leading-relaxed text-muted">
                   Unpublished listings remain editable in the console but are hidden from the public catalogue.
                 </span>
@@ -387,7 +387,7 @@ export default function ListingFormModal({ open, onClose, type, listing, onSaved
         <section>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="text-[13px] font-semibold text-white">
+              <h3 className="text-[13px] font-semibold text-navy-900">
                 Author positions ({config.maxPositions})
               </h3>
               <p className="text-[11px] text-muted">
@@ -395,7 +395,7 @@ export default function ListingFormModal({ open, onClose, type, listing, onSaved
               </p>
             </div>
             {lockedCount > 0 ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#A66BFF]/15 px-2.5 py-1 text-[10.5px] font-semibold text-[#C49BFF]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF0E5] px-2.5 py-1 text-[10.5px] font-semibold text-[#F47721]">
                 <Lock size={11} /> {lockedCount} held by enquiries
               </span>
             ) : null}
@@ -416,7 +416,7 @@ export default function ListingFormModal({ open, onClose, type, listing, onSaved
                   return (
                     <tr key={position.position_number}>
                       <td>
-                        <span className="font-semibold text-white">{position.position_label}</span>
+                        <span className="font-semibold text-navy-900">{position.position_label}</span>
                       </td>
                       <td>
                         <input
@@ -434,7 +434,7 @@ export default function ListingFormModal({ open, onClose, type, listing, onSaved
                       </td>
                       <td>
                         {position.locked ? (
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#A66BFF]/15 px-2.5 py-1 text-[10.5px] font-semibold text-[#C49BFF]">
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF0E5] px-2.5 py-1 text-[10.5px] font-semibold text-[#F47721]">
                             <Lock size={11} />
                             {position.rawStatus === 'pending' ? 'On hold — enquiry' : 'Reserved — enquiry'}
                           </span>

@@ -1,4 +1,4 @@
-const POSITION_STATUSES = ['available', 'pending', 'booked'];
+﻿const POSITION_STATUSES = ['available', 'pending', 'booked'];
 const TABLES = [
   `CREATE TABLE IF NOT EXISTS admins (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -15,6 +15,7 @@ const TABLES = [
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
   `CREATE TABLE IF NOT EXISTS book_chapters (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    publisher_name VARCHAR(300) NULL,
     title VARCHAR(300) NOT NULL,
     book_name VARCHAR(300) NOT NULL,
     chapter_link VARCHAR(600) NULL,
@@ -22,9 +23,12 @@ const TABLES = [
     quartile ENUM('Q1', 'Q2', 'Q3', 'Q4') NULL,
     acceptance_duration VARCHAR(80) NOT NULL DEFAULT '2-4 weeks',
     publication_duration VARCHAR(80) NOT NULL DEFAULT '4-6 months',
+    indexing_duration VARCHAR(120) NULL,
     payment_terms VARCHAR(255) NOT NULL DEFAULT 'After Acceptance',
     description TEXT NULL,
+    authors_json JSON NULL,
     is_published TINYINT(1) NOT NULL DEFAULT 1,
+    is_archived TINYINT(1) NOT NULL DEFAULT 0,
     sort_order INT NOT NULL DEFAULT 0,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -35,8 +39,8 @@ const TABLES = [
   `CREATE TABLE IF NOT EXISTS book_chapter_positions (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     book_chapter_id INT UNSIGNED NOT NULL,
-    position_number TINYINT UNSIGNED NOT NULL,
-    position_label VARCHAR(40) NOT NULL,
+    position_number SMALLINT UNSIGNED NOT NULL,
+    position_label VARCHAR(120) NOT NULL,
     price DECIMAL(10,2) NOT NULL DEFAULT 0.00,
     status ENUM('available', 'pending', 'booked') NOT NULL DEFAULT 'available',
     reserved_enquiry_id INT UNSIGNED NULL,
@@ -50,6 +54,8 @@ const TABLES = [
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
   `CREATE TABLE IF NOT EXISTS research_papers (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    category VARCHAR(60) NOT NULL DEFAULT 'journal_publication',
+    publisher_name VARCHAR(300) NULL,
     title VARCHAR(300) NOT NULL,
     publication_level ENUM('SCI', 'SCIE', 'Scopus', 'EI') NOT NULL DEFAULT 'Scopus',
     target_journal VARCHAR(300) NOT NULL,
@@ -60,20 +66,23 @@ const TABLES = [
     publication_duration VARCHAR(80) NOT NULL DEFAULT '4-6 months',
     payment_terms VARCHAR(255) NOT NULL DEFAULT 'After Acceptance',
     description TEXT NULL,
+    meta_json JSON NULL,
+    authors_json JSON NULL,
     is_published TINYINT(1) NOT NULL DEFAULT 1,
+    is_archived TINYINT(1) NOT NULL DEFAULT 0,
     sort_order INT NOT NULL DEFAULT 0,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (id),
     KEY idx_research_papers_published (is_published, sort_order),
-    KEY idx_research_papers_level (publication_level)
+    KEY idx_research_papers_level (publication_level),
+    KEY idx_research_papers_category (category)
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
   `CREATE TABLE IF NOT EXISTS research_paper_positions (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     research_paper_id INT UNSIGNED NOT NULL,
-    position_number TINYINT UNSIGNED NOT NULL,
-    position_label VARCHAR(40) NOT NULL,
-    
+    position_number SMALLINT UNSIGNED NOT NULL,
+    position_label VARCHAR(120) NOT NULL,
     price DECIMAL(10,2) NOT NULL DEFAULT 0.00,
     status ENUM('available', 'pending', 'booked') NOT NULL DEFAULT 'available',
     reserved_enquiry_id INT UNSIGNED NULL,

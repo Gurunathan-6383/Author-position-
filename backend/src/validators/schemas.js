@@ -24,57 +24,79 @@ const quartileSchema = z
   .optional()
   .transform((value) => (value === '' || value === undefined ? null : value));
 
-const durationSchema = z.string().trim().min(1, 'This field is required').max(80);
+const durationSchema = z.string().trim().max(120).optional().transform((v) => (v === undefined ? '' : v));
+const requiredDurationSchema = z.string().trim().min(1, 'This field is required').max(120);
 const moneySchema = z.coerce
   .number({ invalid_type_error: 'Enter a valid amount' })
   .min(0, 'Amount cannot be negative')
   .max(99999999, 'Amount is too large');
 
 const positionSchema = z.object({
-  position_number: z.coerce.number().int().min(1).max(6),
+  position_number: z.coerce.number().int().min(1).max(999),
+  position_label: z.string().trim().max(120).optional().default(''),
   price: moneySchema,
   status: z.enum(['available', 'booked']).optional().default('available'),
 });
 
-function uniquePositions(positions, expected) {
-  return positions.length === expected && new Set(positions.map((p) => p.position_number)).size === expected;
-}
-
-const chapterPositionsSchema = z
+const dynamicPositionsSchema = z
   .array(positionSchema)
-  .refine((positions) => uniquePositions(positions, 5), 'Exactly 5 unique author positions (1st–5th) are required');
+  .min(1, 'At least one author position is required')
+  .max(200, 'Too many positions')
+  .refine((positions) => new Set(positions.map((p) => p.position_number)).size === positions.length, {
+    message: 'Each position number must be unique',
+  });
 
-const paperPositionsSchema = z
-  .array(positionSchema)
-  .refine((positions) => uniquePositions(positions, 6), 'Exactly 6 unique author positions (1st–6th) are required');
-
-const chapterSchema = z.object({
-  title: z.string().trim().min(5, 'Chapter title must be at least 5 characters').max(300),
-  book_name: z.string().trim().min(3, 'Book name must be at least 3 characters').max(300),
-  chapter_link: optionalUrl,
-  indexing: z.string().trim().min(1, 'Indexing is required').max(80),
-  quartile: quartileSchema,
-  acceptance_duration: durationSchema,
-  publication_duration: durationSchema,
-  payment_terms: z.string().trim().min(1, 'Payment terms are required').max(255),
-  description: optionalText(5000),
-  is_published: z.coerce.boolean().optional().default(true),
-  positions: chapterPositionsSchema,
+const authorSchema = z.object({
+  name: z.string().trim().min(1, 'Author name is required').max(150),
+  designation: z.string().trim().max(120).optional().default(''),
+  affiliation: z.string().trim().max(220).optional().default(''),
 });
 
-const paperSchema = z.object({
-  title: z.string().trim().min(5, 'Paper title must be at least 5 characters').max(300),
-  publication_level: z.enum(['SCI', 'SCIE', 'Scopus', 'EI']),
-  target_journal: z.string().trim().min(3, 'Target journal is required').max(300),
+const authorsSchema = z.array(authorSchema).max(100).optional().default([]);
+
+const chapterSchema = z.object({
+  title: z.string().trim().min(3, 'Book name/title must be at least 3 characters').max(300),
+  publisher_name: z.string().trim().min(2, 'Book publisher is required').max(300),
+  book_name: z.string().trim().max(300).optional().default(''),
+  chapter_link: optionalUrl,
+  indexing: z.string().trim().min(1, 'Indexing is required').max(120).default('Scopus'),
+  quartile: quartileSchema,
+  acceptance_duration: requiredDurationSchema,
+  publication_duration: requiredDurationSchema,
+  indexing_duration: z.string().trim().max(120).optional().default(''),
+  payment_terms: z.string().trim().max(255).optional().default('After Acceptance'),
+  description: optionalText(5000),
+  is_published: z.coerce.boolean().optional().default(true),
+  authors: authorsSchema,
+  positions: dynamicPositionsSchema,
+});
+
+const categoryPublicationSchema = z.object({
+  category: z.enum(['journal_publication', 'book_isbn_publication', 'conference_publication', 'patent']),
+  title: z.string().trim().min(3, 'Title must be at least 3 characters').max(300),
+  publisher_name: z.string().trim().max(300).optional().default(''),
+  publication_level: z.string().trim().max(120).optional().default(''),
+  target_journal: z.string().trim().max(300).optional().default(''),
   journal_link: optionalUrl,
-  issue_type: z.enum(['Special Issue', 'Regular Issue']),
+  issue_type: z.string().trim().max(120).optional().default(''),
   quartile: quartileSchema,
   acceptance_duration: durationSchema,
   publication_duration: durationSchema,
-  payment_terms: z.string().trim().min(1, 'Payment terms are required').max(255),
+  indexing_duration: z.string().trim().max(120).optional().default(''),
+  payment_terms: z.string().trim().max(255).optional().default('After Acceptance'),
   description: optionalText(5000),
+  meta: z.record(z.string(), z.any()).optional().default({}),
   is_published: z.coerce.boolean().optional().default(true),
-  positions: paperPositionsSchema,
+  authors: authorsSchema,
+  positions: dynamicPositionsSchema,
+});
+
+// Backward-compat alias (old admin research paper form) - kept flexible
+const paperSchema = categoryPublicationSchema.extend({
+  category: z.enum(['journal_publication', 'book_isbn_publication', 'conference_publication', 'patent', 'research_paper']).optional().default('journal_publication'),
+  publication_level: z.string().trim().max(120).optional().default('Scopus'),
+  target_journal: z.string().trim().max(300).optional().default(''),
+  issue_type: z.string().trim().max(120).optional().default(''),
 });
 
 const phoneRegex = /^[0-9+\-\s()]{7,20}$/;
@@ -144,6 +166,7 @@ const messageStatusSchema = z.object({
 module.exports = {
   chapterSchema,
   paperSchema,
+  categoryPublicationSchema,
   enquirySchema,
   contactSchema,
   loginSchema,

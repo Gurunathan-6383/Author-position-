@@ -21,11 +21,11 @@ function Section({ icon: Icon, title, description, children }) {
   return (
     <section className="card p-5">
       <div className="mb-4 flex items-start gap-2.5">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#A66BFF]/15 text-royal">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFF0E5] text-[#F47721]">
           <Icon size={16} />
         </span>
         <div>
-          <h2 className="text-[14px] font-semibold text-white">{title}</h2>
+          <h2 className="text-[14px] font-semibold text-navy-900">{title}</h2>
           <p className="mt-0.5 text-[11.5px] leading-relaxed text-muted">{description}</p>
         </div>
       </div>
@@ -175,7 +175,7 @@ export default function AdminSettings() {
     <div className="space-y-5">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-white">Website settings</h1>
+          <h1 className="font-display text-2xl font-semibold text-navy-900">Website settings</h1>
           <p className="mt-1 text-[12.5px] text-muted">
             Company details, public copy and legal notices are read live by the public website.
           </p>
@@ -353,11 +353,11 @@ export default function AdminSettings() {
 
       <div className="card p-5">
         <div className="mb-4 flex items-start gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-navy-50 text-white">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-navy-50 text-navy-900">
             <Lock size={16} />
           </span>
           <div>
-            <h2 className="text-[14px] font-semibold text-white">Administrator password</h2>
+            <h2 className="text-[14px] font-semibold text-navy-900">Administrator password</h2>
             <p className="mt-0.5 text-[11.5px] leading-relaxed text-muted">
               Change the password for the signed-in administrator account. Use at least 8 characters with a letter and a
               number.

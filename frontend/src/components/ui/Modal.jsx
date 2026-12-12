@@ -57,14 +57,14 @@ export default function Modal({
         {(title || !hideClose) && (
           <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-6">
             <div className="min-w-0">
-              {title ? <h2 className="text-lg font-semibold leading-snug text-white">{title}</h2> : null}
+              {title ? <h2 className="text-lg font-semibold leading-snug text-navy-900">{title}</h2> : null}
               {subtitle ? <p className="mt-1 text-[13px] leading-relaxed text-muted">{subtitle}</p> : null}
             </div>
             {!hideClose && (
               <button
                 type="button"
                 onClick={onClose}
-                className="mt-0.5 rounded-lg p-1.5 text-muted transition hover:bg-[#A66BFF]/15 hover:text-[#C49BFF]"
+                className="mt-0.5 rounded-lg p-1.5 text-muted transition hover:bg-[#FFF0E5] hover:text-[#DF6417]"
                 aria-label="Close dialog"
               >
                 <X size={18} />

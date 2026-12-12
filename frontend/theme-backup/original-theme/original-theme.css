@@ -1,0 +1,251 @@
+/* ============================================================================
+   Original Theme — Reusable Color Definitions
+   Project: Author Position Booking (frontend)
+   Captured from: tailwind.config.js, src/index.css and src/**/*.{js,jsx}
+   Status: BACKUP ONLY — this file is not imported anywhere and does not
+           change the live site. Values are the exact originals.
+   ============================================================================ */
+
+:root {
+  /* --------------------------------------------------------------------------
+     1. CORE SEMANTIC PALETTE (Tailwind theme tokens)
+     -------------------------------------------------------------------------- */
+  --navy: #171717;                 /* rgb(23, 23, 23)   page / dark surface      */
+  --light: #171717;                /* rgb(23, 23, 23)   page background alias    */
+  --card: #242229;                 /* rgb(36, 34, 41)   card / panel surface     */
+  --ink: #D1D1D1;                  /* rgb(209, 209, 209) primary body text       */
+  --muted: #B8B8B8;                /* rgb(184, 184, 184) secondary text          */
+  --line: #45404D;                 /* rgb(69, 64, 77)   borders / dividers       */
+  --gold: #FFF21A;                 /* rgb(255, 242, 26) signature yellow accent  */
+  --sun: #FFF21A;                  /* rgb(255, 242, 26) yellow alias             */
+
+  /* --------------------------------------------------------------------------
+     2. NAVY NEUTRAL SCALE (neutral darks built around #171717)
+     -------------------------------------------------------------------------- */
+  --navy-50: #F5F5F6;              /* rgb(245, 245, 246) */
+  --navy-100: #E9E9EB;             /* rgb(233, 233, 235) */
+  --navy-200: #D5D5D9;             /* rgb(213, 213, 217) */
+  --navy-300: #B4B4BB;             /* rgb(180, 180, 187) */
+  --navy-400: #8A8A93;             /* rgb(138, 138, 147) */
+  --navy-500: #62626B;             /* rgb(98, 98, 107)   */
+  --navy-600: #45454C;             /* rgb(69, 69, 76)    */
+  --navy-700: #303035;             /* rgb(48, 48, 53)    */
+  --navy-800: #1F1F23;             /* rgb(31, 31, 35)    */
+  --navy-900: #101012;             /* rgb(16, 16, 18)    */
+
+  /* --------------------------------------------------------------------------
+     3. ROYAL PURPLE SCALE (accent built around #A66BFF)
+     -------------------------------------------------------------------------- */
+  --royal-50: #F7F1FF;             /* rgb(247, 241, 255) */
+  --royal-100: #EFE3FF;            /* rgb(239, 227, 255) */
+  --royal-200: #E0CBFF;            /* rgb(224, 203, 255) */
+  --royal-300: #CBA8FF;            /* rgb(203, 168, 255) */
+  --royal-400: #B98AFF;            /* rgb(185, 138, 255) */
+  --royal-500: #A66BFF;            /* rgb(166, 107, 255) */
+  --royal-600: #8F4BEA;            /* rgb(143, 75, 234)  */
+  --royal-700: #7736C9;            /* rgb(119, 54, 201)  */
+  --royal-800: #622DA5;            /* rgb(98, 45, 165)   */
+  --royal-900: #4E2583;            /* rgb(78, 37, 131)   */
+  --royal: #A66BFF;                /* rgb(166, 107, 255) */
+  --purple: #A66BFF;               /* rgb(166, 107, 255) */
+
+  /* --------------------------------------------------------------------------
+     4. GLOBAL CSS VARIABLES (from src/index.css :root)
+     -------------------------------------------------------------------------- */
+  --bg-primary: #171717;           /* rgb(23, 23, 23)    */
+  --bg-secondary: #1E1E23;         /* rgb(30, 30, 35)    */
+  --bg-card: #26232B;              /* rgb(38, 35, 43)    */
+  --bg-card-hover: #302B38;        /* rgb(48, 43, 56)    */
+  --color-yellow: #FFF21A;         /* rgb(255, 242, 26)  */
+  --color-purple: #A66BFF;         /* rgb(166, 107, 255) */
+  --text-primary: #FFFFFF;         /* rgb(255, 255, 255) */
+  --text-secondary: #D1D1D1;       /* rgb(209, 209, 209) */
+  --text-muted: #B8B8B8;           /* rgb(184, 184, 184) */
+  --border-color: #45404D;         /* rgb(69, 64, 77)    */
+  --input-bg: #19191D;             /* rgb(25, 25, 29)    */
+  --success: #22C55E;              /* rgb(34, 197, 94)   */
+  --danger: #EF4444;               /* rgb(239, 68, 68)   */
+  --warning: #F59E0B;              /* rgb(245, 158, 11)  */
+
+  /* --------------------------------------------------------------------------
+     5. HARD-CODED SURFACES / NEUTRALS (used directly in components)
+     -------------------------------------------------------------------------- */
+  --surface-card: #242229;         /* rgb(36, 34, 41)    */
+  --surface-card-alt: #26232B;     /* rgb(38, 35, 43)    */
+  --surface-card-hover: #302B38;   /* rgb(48, 43, 56)    */
+  --surface-muted: #302D37;        /* rgb(48, 45, 55)    */
+  --surface-button-hover: #2E2B36; /* rgb(46, 43, 54)    */
+  --surface-input: #19191D;        /* rgb(25, 25, 29)    */
+  --surface-table-head: #1E1C22;   /* rgb(30, 28, 34)    */
+  --surface-secondary: #1E1E23;    /* rgb(30, 30, 35)    */
+
+  /* --------------------------------------------------------------------------
+     6. PURPLE TINTS / HIGHLIGHTS
+     -------------------------------------------------------------------------- */
+  --purple-tint: #C49BFF;          /* rgb(196, 155, 255) */
+  --lavender: #D7BAFF;             /* rgb(215, 186, 255) */
+  --logo-accent: #CBA8FF;          /* rgb(203, 168, 255) */
+  --scrollbar-thin: #C9B8E6;       /* rgb(201, 184, 230) */
+  --scrollbar-modal: #D8CCEC;      /* rgb(216, 204, 236) */
+  --yellow-hover: #E6DA00;         /* rgb(230, 218, 0)   */
+  --sun-fade-end: #FFD91A;         /* rgb(255, 217, 26)  */
+
+  /* --------------------------------------------------------------------------
+     7. DANGER / ROSE SCALE (Tailwind defaults used by the theme)
+     -------------------------------------------------------------------------- */
+  --rose-50: #FFF1F2;              /* rgb(255, 241, 242) */
+  --rose-200: #FECDD3;             /* rgb(254, 205, 211) */
+  --rose-400: #FB7185;             /* rgb(251, 113, 133) */
+  --rose-500: #F43F5E;             /* rgb(244, 63, 94)   */
+  --rose-600: #E11D48;             /* rgb(225, 29, 72)   */
+  --rose-700: #BE123C;             /* rgb(190, 18, 60)   */
+  --rose-950: #4C0519;             /* rgb(76, 5, 25)     */
+
+  /* --------------------------------------------------------------------------
+     8. DECORATIVE GRADIENT STOPS
+     -------------------------------------------------------------------------- */
+  --gradient-mid: #1E1B24;         /* rgb(30, 27, 36)    */
+  --gradient-deep: #2B1E44;        /* rgb(43, 30, 68)    */
+  --cover-1: #2A1E3D;              /* rgb(42, 30, 61)    */
+  --cover-2: #1D1926;              /* rgb(29, 25, 38)    */
+  --cover-3: #3B2A55;              /* rgb(59, 42, 85)    */
+  --cover-4: #7B38D6;              /* rgb(123, 56, 214)  */
+  --cover-5: #4E2583;              /* rgb(78, 37, 131)   */
+  --cover-6: #101012;              /* rgb(16, 16, 18)    */
+}
+
+/* ============================================================================
+   OVERLAY / ALPHA COLORS (exact rgba values from Tailwind opacity utilities)
+   ============================================================================ */
+:root {
+  --white-5: rgba(255, 255, 255, 0.05);
+  --white-10: rgba(255, 255, 255, 0.10);
+  --white-15: rgba(255, 255, 255, 0.15);
+  --white-20: rgba(255, 255, 255, 0.20);
+  --white-25: rgba(255, 255, 255, 0.25);
+  --white-30: rgba(255, 255, 255, 0.30);
+  --white-35: rgba(255, 255, 255, 0.35);
+  --white-40: rgba(255, 255, 255, 0.40);
+  --white-75: rgba(255, 255, 255, 0.75);
+  --white-80: rgba(255, 255, 255, 0.80);
+  --white-85: rgba(255, 255, 255, 0.85);
+  --white-90: rgba(255, 255, 255, 0.90);
+  --white-95: rgba(255, 255, 255, 0.95);
+  --black-25: rgba(0, 0, 0, 0.25);
+  --navy-5: rgba(23, 23, 23, 0.05);
+  --navy-20: rgba(23, 23, 23, 0.20);
+  --navy-90: rgba(23, 23, 23, 0.90);
+  --navy-95: rgba(23, 23, 23, 0.95);
+  --navy-900-50: rgba(16, 16, 18, 0.50);
+  --navy-900-60: rgba(16, 16, 18, 0.60);
+  --royal-25: rgba(166, 107, 255, 0.25);
+  --royal-30: rgba(166, 107, 255, 0.30);
+  --royal-40: rgba(166, 107, 255, 0.40);
+  --royal-400-20: rgba(185, 138, 255, 0.20);
+  --royal-400-50: rgba(185, 138, 255, 0.50);
+  --royal-500-20: rgba(166, 107, 255, 0.20);
+  --royal-500-25: rgba(166, 107, 255, 0.25);
+  --gold-10: rgba(255, 242, 26, 0.10);
+  --gold-20: rgba(255, 242, 26, 0.20);
+  --gold-25: rgba(255, 242, 26, 0.25);
+  --gold-30: rgba(255, 242, 26, 0.30);
+  --gold-40: rgba(255, 242, 26, 0.40);
+  --gold-50: rgba(255, 242, 26, 0.50);
+  --rose-500-20: rgba(244, 63, 94, 0.20);
+  --rose-700-60: rgba(190, 18, 60, 0.60);
+  --rose-950-90: rgba(76, 5, 25, 0.90);
+}
+
+/* ============================================================================
+   GRADIENTS
+   ============================================================================ */
+:root {
+  --gradient-navy-fade: linear-gradient(135deg, #171717 0%, #1E1B24 50%, #2B1E44 100%);
+  --gradient-royal-fade: linear-gradient(135deg, #A66BFF 0%, #7736C9 100%);
+  --gradient-sun-fade: linear-gradient(135deg, #FFF21A 0%, #FFD91A 100%);
+  --gradient-footer-accent: linear-gradient(90deg, #FFF21A 0%, #A66BFF 50%, #FFF21A 100%);
+  --gradient-404: linear-gradient(90deg, #A66BFF 0%, #7736C9 50%, #171717 100%);
+  --gradient-research-cover: linear-gradient(135deg, #303035 0%, #1F1F23 50%, #101012 100%);
+  --gradient-cover-a: linear-gradient(135deg, #303035 0%, #1F1F23 50%, #101012 100%);
+  --gradient-cover-b: linear-gradient(135deg, #A66BFF 0%, #7736C9 50%, #1F1F23 100%);
+  --gradient-cover-c: linear-gradient(135deg, #2A1E3D 0%, #1D1926 50%, #101012 100%);
+  --gradient-cover-d: linear-gradient(135deg, #7B38D6 0%, #4E2583 50%, #171717 100%);
+  --gradient-cover-e: linear-gradient(135deg, #3B2A55 0%, #2B1E44 50%, #171717 100%);
+}
+
+/* ============================================================================
+   SHADOWS (exact original definitions)
+   ============================================================================ */
+:root {
+  --shadow-card: 0 1px 2px rgba(23, 23, 23, 0.04), 0 18px 40px -24px rgba(166, 107, 255, 0.32);
+  --shadow-lift: 0 4px 10px rgba(23, 23, 23, 0.05), 0 30px 60px -28px rgba(166, 107, 255, 0.45);
+  --shadow-ring: 0 0 0 4px rgba(166, 107, 255, 0.18);
+  --shadow-sun: 0 12px 28px -14px rgba(255, 242, 26, 0.85);
+  --shadow-primary-hover: 0 16px 34px -14px rgba(255, 242, 26, 0.95);
+  --shadow-whatsapp: 0 12px 30px -8px rgba(166, 107, 255, 0.75);
+}
+
+/* ============================================================================
+   COMPONENT-LEVEL COLOR TOKENS (descriptive aliases of the originals)
+   ============================================================================ */
+:root {
+  /* Buttons */
+  --btn-primary-bg: #FFF21A;
+  --btn-primary-text: #171717;
+  --btn-primary-hover-bg: #E6DA00;
+  --btn-secondary-bg: #A66BFF;            /* .btn-navy / .btn-outline */
+  --btn-secondary-text: #FFFFFF;
+  --btn-secondary-hover-bg: #8F4BEA;
+  --btn-white-bg: #242229;
+  --btn-white-text: #FFFFFF;
+  --btn-white-border: #45404D;
+  --btn-white-hover-bg: #2E2B36;
+  --btn-ghost-text: #D1D1D1;
+  --btn-ghost-hover-bg: rgba(255, 255, 255, 0.10);
+  --btn-danger-bg: #E11D48;
+  --btn-danger-hover-bg: #BE123C;
+
+  /* Badges */
+  --badge-neutral-bg: #302D37;
+  --badge-neutral-text: #FFFFFF;
+  --badge-neutral-border: #45404D;
+  --badge-purple-bg: #A66BFF;
+  --badge-purple-text: #FFFFFF;
+  --badge-gold-bg: #FFF21A;
+  --badge-gold-text: #171717;
+  --badge-slate-bg: #302D37;
+  --badge-slate-text: #D1D1D1;
+  --badge-rose-bg: rgba(76, 5, 25, 0.90);
+  --badge-rose-text: #FECDD3;
+  --badge-rose-border: rgba(190, 18, 60, 0.60);
+
+  /* Inputs */
+  --input-background: #19191D;
+  --input-border: #45404D;
+  --input-text: #FFFFFF;
+  --input-placeholder: #B8B8B8;
+  --input-focus-border: #A66BFF;
+  --input-focus-ring: rgba(166, 107, 255, 0.20);
+  --input-hover-border: rgba(166, 107, 255, 0.60);
+  --input-error-border: #F43F5E;
+  --input-error-ring: rgba(244, 63, 94, 0.20);
+
+  /* Navigation */
+  --nav-link-text: #D1D1D1;
+  --nav-link-hover-bg: rgba(255, 255, 255, 0.10);
+  --nav-link-hover-text: #FFFFFF;
+  --nav-link-active-bg: #FFF21A;
+  --nav-link-active-text: #171717;
+
+  /* Tables */
+  --table-bg: #242229;
+  --table-border: #45404D;
+  --table-head-bg: #1E1C22;
+  --table-head-text: #B8B8B8;
+  --table-cell-text: #D1D1D1;
+  --table-row-hover-bg: #2E2B36;
+
+  /* Selection */
+  --selection-bg: #FFF21A;
+  --selection-text: #171717;
+}

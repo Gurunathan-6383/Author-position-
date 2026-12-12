@@ -150,7 +150,7 @@ export default function AdminMessages() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-2xl font-semibold text-white">Contact messages</h1>
+        <h1 className="font-display text-2xl font-semibold text-navy-900">Contact messages</h1>
         <p className="mt-1 text-[12.5px] text-muted">
           Messages submitted through the public contact form. Reply by email or WhatsApp and track follow-up status.
         </p>
@@ -167,11 +167,11 @@ export default function AdminMessages() {
               onClick={() => setStatus(tab.key)}
               className={`rounded-xl border px-3 py-2.5 text-left transition ${
                 active
-                  ? 'border-royal bg-royal text-white shadow-sm'
-                  : 'border-line bg-[#242229] text-white hover:border-royal/30 hover:bg-[#A66BFF]/15'
+                  ? 'border-[#F47721] bg-[#F47721] text-white shadow-sm'
+                  : 'border-line bg-white text-navy-900 hover:border-[#F47721]/30 hover:bg-[#FFF0E5]'
               }`}
             >
-              <p className={`text-[10px] font-bold uppercase tracking-[0.1em] ${active ? 'text-[#D1D1D1]' : 'text-muted'}`}>
+              <p className={`text-[10px] font-bold uppercase tracking-[0.1em] ${active ? 'text-muted' : 'text-muted'}`}>
                 {tab.label}
               </p>
               <p className="mt-1 text-[19px] font-bold leading-none">{value}</p>
@@ -180,7 +180,7 @@ export default function AdminMessages() {
         })}
       </div>
 
-      <div className="rounded-2xl border border-line bg-[#242229] p-4 shadow-card">
+      <div className="rounded-2xl border border-line bg-white p-4 shadow-card">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative w-full sm:max-w-md">
             <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
@@ -253,7 +253,7 @@ export default function AdminMessages() {
                     <tr key={message.id}>
                       <td>
                         <p className="text-[12px] font-semibold text-ink">{message.name}</p>
-                        <a href={`mailto:${message.email}`} className="text-[10.5px] text-royal hover:text-[#C49BFF]">
+                        <a href={`mailto:${message.email}`} className="text-[10.5px] text-[#F47721] hover:text-[#DF6417]">
                           {message.email}
                         </a>
                         {message.phone ? <p className="text-[10.5px] text-muted">{message.phone}</p> : null}
@@ -262,7 +262,7 @@ export default function AdminMessages() {
                         <button
                           type="button"
                           onClick={() => openDetail(message.id)}
-                          className="line-clamp-1 text-left text-[12px] font-semibold text-white hover:text-royal"
+                          className="line-clamp-1 text-left text-[12px] font-semibold text-navy-900 hover:text-[#F47721]"
                         >
                           {message.subject}
                         </button>
@@ -283,7 +283,7 @@ export default function AdminMessages() {
                           </button>
                           <a
                             href={`mailto:${message.email}?subject=${encodeURIComponent(`Re: ${message.subject}`)}`}
-                            className="icon-btn text-royal hover:border-royal/30"
+                            className="icon-btn text-[#F47721] hover:border-[#F47721]/30"
                             title="Reply by email"
                             aria-label="Reply by email"
                           >
@@ -294,7 +294,7 @@ export default function AdminMessages() {
                               href={wa}
                               target="_blank"
                               rel="noreferrer"
-                              className="icon-btn text-royal hover:border-royal/30 hover:text-[#C49BFF]"
+                              className="icon-btn text-[#F47721] hover:border-[#F47721]/30 hover:text-[#DF6417]"
                               title="WhatsApp"
                               aria-label="WhatsApp"
                             >
@@ -361,7 +361,7 @@ export default function AdminMessages() {
                   href={whatsappLink(current.phone, `Hello ${current.name}, thank you for contacting AuthorPosition.`)}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn btn-outline text-[#C49BFF]"
+                  className="btn btn-outline text-[#F47721]"
                 >
                   <MessageCircle size={15} /> WhatsApp
                 </a>
@@ -379,7 +379,7 @@ export default function AdminMessages() {
               {current.status !== 'replied' ? (
                 <button
                   type="button"
-                  className="btn btn-outline text-royal"
+                  className="btn btn-outline text-[#F47721]"
                   onClick={() => changeStatus(current, 'replied')}
                   disabled={updating}
                 >
@@ -398,7 +398,7 @@ export default function AdminMessages() {
         }
       >
         {detail.loading ? (
-          <div className="flex flex-col items-center gap-3 py-16 text-royal">
+          <div className="flex flex-col items-center gap-3 py-16 text-[#F47721]">
             <Spinner size={26} />
             <p className="text-sm text-muted">Loading message…</p>
           </div>
@@ -416,20 +416,20 @@ export default function AdminMessages() {
 
             <div className="grid gap-3 rounded-xl border border-line bg-light p-4 sm:grid-cols-2">
               <div className="flex items-start gap-2.5">
-                <Mail size={15} className="mt-0.5 text-royal" />
+                <Mail size={15} className="mt-0.5 text-[#F47721]" />
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-muted">Email</p>
-                  <a href={`mailto:${current.email}`} className="text-[12.5px] font-medium text-royal hover:text-[#C49BFF]">
+                  <a href={`mailto:${current.email}`} className="text-[12.5px] font-medium text-[#F47721] hover:text-[#DF6417]">
                     {current.email}
                   </a>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <Phone size={15} className="mt-0.5 text-royal" />
+                <Phone size={15} className="mt-0.5 text-[#F47721]" />
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-muted">Phone</p>
                   {current.phone ? (
-                    <a href={telLink(current.phone)} className="text-[12.5px] font-medium text-royal hover:text-[#C49BFF]">
+                    <a href={telLink(current.phone)} className="text-[12.5px] font-medium text-[#F47721] hover:text-[#DF6417]">
                       {current.phone}
                     </a>
                   ) : (
@@ -441,7 +441,7 @@ export default function AdminMessages() {
 
             <div>
               <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.12em] text-muted">Message</p>
-              <p className="whitespace-pre-line rounded-xl border border-line bg-[#242229] p-4 text-[13px] leading-relaxed text-ink">
+              <p className="whitespace-pre-line rounded-xl border border-line bg-white p-4 text-[13px] leading-relaxed text-ink">
                 {current.message}
               </p>
             </div>

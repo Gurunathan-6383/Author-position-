@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, FileText, Info, RefreshCw, Search, SlidersHorizontal, X } from 'lucide-react';
 import useFetch from '../hooks/useFetch';
@@ -79,7 +79,7 @@ export default function ResearchPapers() {
   }
 
   return (
-    <div>
+    <div className="bg-[#F1EEE8]">
       <PageHero
         eyebrow="Research paper opportunities"
         title="Journal titles with named target journals and open co-authorship."
@@ -88,16 +88,16 @@ export default function ResearchPapers() {
       >
         <div className="mt-6 flex flex-wrap items-center gap-2 text-[11px]">
           {LEVELS.map((item) => (
-            <span key={item} className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-semibold text-[#D1D1D1]">
+            <span key={item} className="rounded-full border border-[#F47721]/15 bg-white/80 px-2.5 py-1 font-semibold text-muted">
               {item}
             </span>
           ))}
-          <span className="ml-1 text-[#B8B8B8]">1st – 6th author positions · payment after acceptance</span>
+          <span className="ml-1 text-muted">1st â€“ 6th author positions Â· payment after acceptance</span>
         </div>
       </PageHero>
 
       <div className="container-x py-9 sm:py-12">
-        <div className="flex flex-col gap-4 rounded-2xl border border-line bg-[#242229] p-4 shadow-card sm:p-5">
+        <div className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-4 shadow-card sm:p-5">
           <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
             <div className="relative w-full xl:max-w-md">
               <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
@@ -105,7 +105,7 @@ export default function ResearchPapers() {
                 type="search"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search by paper title or target journal…"
+                placeholder="Search by paper title or target journalâ€¦"
                 className="input pl-10"
                 aria-label="Search research paper titles"
               />
@@ -157,7 +157,7 @@ export default function ResearchPapers() {
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs text-muted">
             <span>
               {loading ? (
-                <span className="inline-flex items-center gap-2"><Spinner size={13} /> Loading catalogue…</span>
+                <span className="inline-flex items-center gap-2"><Spinner size={13} /> Loading catalogueâ€¦</span>
               ) : (
                 <>
                   <strong className="font-semibold text-ink">{meta.total}</strong> research title
@@ -217,11 +217,11 @@ export default function ResearchPapers() {
           </div>
         )}
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-[#242229] p-6 shadow-card sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-white p-6 shadow-card sm:flex-row sm:items-center">
           <div>
-            <h2 className="font-display text-lg font-semibold text-white">Need help interpreting publication levels?</h2>
+            <h2 className="font-display text-lg font-semibold text-navy-900">Need help interpreting publication levels?</h2>
             <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-muted">
-              SCI, SCIE, Scopus and EI each follow different indexing routes. Ask us for the journal’s current
+              SCI, SCIE, Scopus and EI each follow different indexing routes. Ask us for the journalâ€™s current
               publisher page and verification links before you commit to a position.
             </p>
           </div>
@@ -233,3 +233,4 @@ export default function ResearchPapers() {
     </div>
   );
 }
+

@@ -55,7 +55,7 @@ function DetailRow({ icon: Icon, label, value, href }) {
       <div className="min-w-0">
         <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-muted">{label}</p>
         {href ? (
-          <a href={href} className="break-words text-[12.5px] font-medium text-royal hover:text-[#C49BFF]">
+          <a href={href} className="break-words text-[12.5px] font-medium text-[#F47721] hover:text-[#DF6417]">
             {value || '—'}
           </a>
         ) : (
@@ -66,7 +66,7 @@ function DetailRow({ icon: Icon, label, value, href }) {
   );
 }
 
-export default function AdminEnquiries() {
+export default function AdminEnquiries({ bookingsOnly = false }) {
   useDocumentTitle('Admin · Enquiries');
   const toast = useToast();
   const { settings } = useSettings();
@@ -74,7 +74,7 @@ export default function AdminEnquiries() {
 
   const [search, setSearch] = useState(() => searchParams.get('search') || '');
   const [debouncedSearch, setDebouncedSearch] = useState(() => searchParams.get('search') || '');
-  const [status, setStatus] = useState(() => searchParams.get('status') || 'all');
+  const [status, setStatus] = useState(() => searchParams.get('status') || (bookingsOnly ? 'booked' : 'all'));
   const [type, setType] = useState(() => searchParams.get('type') || 'all');
   const [page, setPage] = useState(1);
 
@@ -227,9 +227,9 @@ export default function AdminEnquiries() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-2xl font-semibold text-white">Enquiries</h1>
+        <h1 className="font-display text-2xl font-semibold text-[#111111]">{bookingsOnly ? 'Reservations / Bookings' : 'Client Enquiries'}</h1>
         <p className="mt-1 text-[12.5px] text-muted">
-          Review client requests, approve reservations and release positions back to the catalogue.
+          View and manage customer enquiries, approvals, rejections, and booking confirmations.
         </p>
       </div>
 
@@ -244,11 +244,11 @@ export default function AdminEnquiries() {
               onClick={() => setStatus(tab.key)}
               className={`rounded-xl border px-3 py-2.5 text-left transition ${
                 active
-                  ? 'border-royal bg-royal text-white shadow-sm'
-                  : 'border-line bg-[#242229] text-white hover:border-royal/30 hover:bg-[#A66BFF]/15'
+                  ? 'border-[#F47721] bg-[#F47721] text-white shadow-sm'
+                  : 'border-line bg-white text-navy-900 hover:border-[#F47721]/30 hover:bg-[#FFF0E5]'
               }`}
             >
-              <p className={`text-[10px] font-bold uppercase tracking-[0.1em] ${active ? 'text-[#D1D1D1]' : 'text-muted'}`}>
+              <p className={`text-[10px] font-bold uppercase tracking-[0.1em] ${active ? 'text-muted' : 'text-muted'}`}>
                 {tab.label}
               </p>
               <p className="mt-1 text-[19px] font-bold leading-none">{value}</p>
@@ -257,7 +257,7 @@ export default function AdminEnquiries() {
         })}
       </div>
 
-      <div className="rounded-2xl border border-line bg-[#242229] p-4 shadow-card">
+      <div className="rounded-2xl border border-line bg-white p-4 shadow-card">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative w-full lg:max-w-md">
             <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
@@ -346,7 +346,7 @@ export default function AdminEnquiries() {
                       <button
                         type="button"
                         onClick={() => openDetail(enquiry.id)}
-                        className="text-[11.5px] font-semibold text-royal hover:text-[#C49BFF]"
+                        className="text-[11.5px] font-semibold text-[#F47721] hover:text-[#DF6417]"
                       >
                         {enquiry.enquiry_code}
                       </button>
@@ -364,7 +364,7 @@ export default function AdminEnquiries() {
                       </p>
                     </td>
                     <td className="text-[11.5px] text-muted">{enquiry.position_label}</td>
-                    <td className="text-[11.5px] font-semibold text-white">
+                    <td className="text-[11.5px] font-semibold text-navy-900">
                       {formatMoney(enquiry.price_at_enquiry, settings.currency_symbol)}
                     </td>
                     <td><StatusBadge status={enquiry.status} /></td>
@@ -382,7 +382,7 @@ export default function AdminEnquiries() {
                         {enquiry.status === 'pending' ? (
                           <button
                             type="button"
-                            className="icon-btn text-[#C49BFF] hover:border-royal-200 hover:text-[#C49BFF]"
+                            className="icon-btn text-[#F47721] hover:border-[#F47721]/20 hover:text-[#DF6417]"
                             onClick={() => setActionState({ action: 'approve', enquiry })}
                             title="Approve enquiry"
                             aria-label="Approve enquiry"
@@ -393,7 +393,7 @@ export default function AdminEnquiries() {
                         {enquiry.status === 'approved' ? (
                           <button
                             type="button"
-                            className="icon-btn text-white hover:border-navy-200"
+                            className="icon-btn text-navy-900 hover:border-navy-200"
                             onClick={() => setActionState({ action: 'booked', enquiry })}
                             title="Mark as booked"
                             aria-label="Mark as booked"
@@ -416,7 +416,7 @@ export default function AdminEnquiries() {
                           href={whatsappHref(enquiry)}
                           target="_blank"
                           rel="noreferrer"
-                          className="icon-btn text-royal hover:border-royal/30 hover:text-[#C49BFF]"
+                          className="icon-btn text-[#F47721] hover:border-[#F47721]/30 hover:text-[#DF6417]"
                           title="Message on WhatsApp"
                           aria-label="Message on WhatsApp"
                         >
@@ -485,7 +485,7 @@ export default function AdminEnquiries() {
                 href={whatsappHref(current)}
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-outline text-[#C49BFF]"
+                className="btn btn-outline text-[#F47721]"
               >
                 <MessageCircle size={15} /> WhatsApp
               </a>
@@ -525,7 +525,7 @@ export default function AdminEnquiries() {
         }
       >
         {detail.loading ? (
-          <div className="flex flex-col items-center gap-3 py-16 text-royal">
+          <div className="flex flex-col items-center gap-3 py-16 text-[#F47721]">
             <Spinner size={26} />
             <p className="text-sm text-muted">Loading enquiry…</p>
           </div>
@@ -540,7 +540,7 @@ export default function AdminEnquiries() {
               <StatusBadge status={current.status} />
               <span className="badge badge-navy">{TYPE_LABELS[current.publication_type]}</span>
               <span className="badge badge-royal">{current.position_label}</span>
-              <span className="ml-auto text-[12px] font-semibold text-white">
+              <span className="ml-auto text-[12px] font-semibold text-navy-900">
                 {formatMoney(current.price_at_enquiry, settings.currency_symbol)}
               </span>
             </div>
@@ -550,7 +550,7 @@ export default function AdminEnquiries() {
                 {current.publication_type === 'book_chapter' ? <BookOpen size={12} /> : <FileText size={12} />}
                 Publication
               </p>
-              <h3 className="mt-1.5 font-display text-[16px] font-semibold leading-snug text-white">
+              <h3 className="mt-1.5 font-display text-[16px] font-semibold leading-snug text-navy-900">
                 {current.title_snapshot}
               </h3>
               <p className="mt-1 text-[12px] text-muted">{current.subtitle_snapshot}</p>
@@ -582,7 +582,7 @@ export default function AdminEnquiries() {
                 <h3 className="mb-2 text-[12px] font-bold uppercase tracking-[0.1em] text-muted">
                   Additional requirements
                 </h3>
-                <p className="whitespace-pre-line rounded-xl border border-line bg-[#242229] p-3.5 text-[12.5px] leading-relaxed text-ink">
+                <p className="whitespace-pre-line rounded-xl border border-line bg-white p-3.5 text-[12.5px] leading-relaxed text-ink">
                   {current.additional_requirements}
                 </p>
               </div>
@@ -591,7 +591,7 @@ export default function AdminEnquiries() {
             {current.admin_note ? (
               <div className="rounded-xl border border-gold/50 bg-gold/15 px-3.5 py-3">
                 <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-navy/70">Internal note</p>
-                <p className="mt-1 whitespace-pre-line text-[12px] leading-relaxed text-white">
+                <p className="mt-1 whitespace-pre-line text-[12px] leading-relaxed text-navy-900">
                   {current.admin_note}
                 </p>
               </div>
@@ -605,7 +605,7 @@ export default function AdminEnquiries() {
                 <ol className="space-y-3 border-l border-line pl-4">
                   {current.history.map((entry) => (
                     <li key={entry.id} className="relative">
-                      <span className="absolute -left-[21px] top-1 h-2.5 w-2.5 rounded-full border-2 border-white bg-royal" />
+                      <span className="absolute -left-[21px] top-1 h-2.5 w-2.5 rounded-full border-2 border-white bg-[#F47721]" />
                       <div className="flex flex-wrap items-center gap-2">
                         <StatusBadge status={entry.to_status} />
                         <span className="text-[10.5px] text-muted">{formatDateTime(entry.created_at)}</span>

@@ -15,11 +15,11 @@ export default function NotFound() {
       </header>
       <main className="flex flex-1 items-center justify-center px-5 py-20">
         <div className="max-w-lg text-center">
-          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#A66BFF]/15 text-royal">
+          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FFF0E5] text-[#F47721]">
             <BookOpenCheck size={28} />
           </span>
           <p className="mt-6 bg-gradient-to-r from-royal via-royal-700 to-navy bg-clip-text font-display text-6xl font-semibold text-transparent">404</p>
-          <h1 className="mt-3 font-display text-2xl font-semibold text-white">This page is not in the catalogue</h1>
+          <h1 className="mt-3 font-display text-2xl font-semibold text-navy-900">This page is not in the catalogue</h1>
           <p className="mt-3 text-sm leading-relaxed text-muted">
             The page you are looking for may have moved. Browse the current book chapter and research paper
             opportunities instead.

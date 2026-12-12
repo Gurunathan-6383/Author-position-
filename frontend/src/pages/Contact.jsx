@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -96,7 +96,7 @@ export default function Contact() {
   }
 
   return (
-    <div>
+    <div className="bg-[#F1EEE8]">
       <PageHero
         eyebrow="Contact us"
         title="Talk to the editorial desk before you reserve."
@@ -104,11 +104,11 @@ export default function Contact() {
         breadcrumb={[{ label: 'Contact Us' }]}
       >
         <div className="mt-6 flex flex-wrap gap-2 text-[11px]">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[#D1D1D1]">
-            <ShieldCheck size={12} className="text-gold" /> No upfront payment
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2.5 py-1 text-muted">
+            <ShieldCheck size={12} className="text-[#F47721]" /> No upfront payment
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[#D1D1D1]">
-            <Clock size={12} className="text-gold" /> {settings.office_hours}
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2.5 py-1 text-muted">
+            <Clock size={12} className="text-[#F47721]" /> {settings.office_hours}
           </span>
         </div>
       </PageHero>
@@ -117,12 +117,12 @@ export default function Contact() {
         <div className="grid items-start gap-7 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="space-y-5">
             <div className="card p-5 sm:p-6">
-              <h2 className="font-display text-xl font-semibold text-white">{settings.company_name}</h2>
+              <h2 className="font-display text-xl font-semibold text-navy-900">{settings.company_name}</h2>
               <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{settings.company_tagline}</p>
 
               <ul className="mt-5 space-y-4">
                 <li className="flex gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#A66BFF]/15 text-royal">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FFF0E5] text-[#F47721]">
                     <MapPin size={16} />
                   </span>
                   <div>
@@ -131,18 +131,18 @@ export default function Contact() {
                   </div>
                 </li>
                 <li className="flex gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#A66BFF]/15 text-royal">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FFF0E5] text-[#F47721]">
                     <Phone size={16} />
                   </span>
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-wider text-muted">Mobile</p>
-                    <a href={`tel:${settings.mobile}`} className="mt-0.5 block text-[13px] font-medium text-ink hover:text-royal">
+                    <a href={`tel:${settings.mobile}`} className="mt-0.5 block text-[13px] font-medium text-ink hover:text-[#F47721]">
                       {settings.mobile}
                     </a>
                   </div>
                 </li>
                 <li className="flex gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#A66BFF]/15 text-[#C49BFF]">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FFF0E5] text-[#F47721]">
                     <MessageCircle size={16} />
                   </span>
                   <div>
@@ -151,25 +151,25 @@ export default function Contact() {
                       href={whatsappLink(settings.whatsapp, settings.whatsapp_message)}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-0.5 block text-[13px] font-medium text-ink hover:text-royal"
+                      className="mt-0.5 block text-[13px] font-medium text-ink hover:text-[#F47721]"
                     >
-                      {settings.mobile} · chat now
+                      {settings.mobile} Â· chat now
                     </a>
                   </div>
                 </li>
                 <li className="flex gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#A66BFF]/15 text-royal">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FFF0E5] text-[#F47721]">
                     <Mail size={16} />
                   </span>
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-wider text-muted">Email</p>
-                    <a href={`mailto:${settings.email}`} className="mt-0.5 block break-all text-[13px] font-medium text-ink hover:text-royal">
+                    <a href={`mailto:${settings.email}`} className="mt-0.5 block break-all text-[13px] font-medium text-ink hover:text-[#F47721]">
                       {settings.email}
                     </a>
                   </div>
                 </li>
                 <li className="flex gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#A66BFF]/15 text-royal">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#FFF0E5] text-[#F47721]">
                     <Clock size={16} />
                   </span>
                   <div>
@@ -180,7 +180,7 @@ export default function Contact() {
               </ul>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-line bg-[#242229] shadow-card">
+            <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-card">
               <iframe
                 title="Office location on Google Maps"
                 src={mapSrc}
@@ -203,22 +203,22 @@ export default function Contact() {
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2">
-              <Link to="/book-chapters" className="card group flex items-center gap-3 p-4 transition hover:border-royal/30">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#A66BFF]/15 text-royal">
+              <Link to="/book-chapters" className="card group flex items-center gap-3 p-4 transition hover:border-[#F47721]/30">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FFF0E5] text-[#F47721]">
                   <BookOpen size={16} />
                 </span>
                 <span>
-                  <span className="block text-[12px] font-semibold text-white">Book chapters</span>
+                  <span className="block text-[12px] font-semibold text-navy-900">Book chapters</span>
                   <span className="text-[10.5px] text-muted">Live position availability</span>
                 </span>
               </Link>
-              <Link to="/research-papers" className="card group flex items-center gap-3 p-4 transition hover:border-royal/30">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#A66BFF]/15 text-royal">
+              <Link to="/research-papers" className="card group flex items-center gap-3 p-4 transition hover:border-[#F47721]/30">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FFF0E5] text-[#F47721]">
                   <FileText size={16} />
                 </span>
                 <span>
-                  <span className="block text-[12px] font-semibold text-white">Research titles</span>
-                  <span className="text-[10.5px] text-muted">SCI · SCIE · Scopus · EI</span>
+                  <span className="block text-[12px] font-semibold text-navy-900">Research titles</span>
+                  <span className="text-[10.5px] text-muted">SCI Â· SCIE Â· Scopus Â· EI</span>
                 </span>
               </Link>
             </div>
@@ -230,7 +230,7 @@ export default function Contact() {
                 <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold/20 text-navy">
                   <CheckCircle2 size={28} />
                 </span>
-                <h2 className="mt-4 font-display text-2xl font-semibold text-white">Message received</h2>
+                <h2 className="mt-4 font-display text-2xl font-semibold text-navy-900">Message received</h2>
                 <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">
                   Thank you for contacting the editorial desk. We have saved your message and will respond within one
                   business day.
@@ -253,12 +253,12 @@ export default function Contact() {
               <>
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <h2 className="font-display text-xl font-semibold text-white">Send an enquiry</h2>
+                    <h2 className="font-display text-xl font-semibold text-navy-900">Send an enquiry</h2>
                     <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
                       Share your question and we will route it to the right editorial desk.
                     </p>
                   </div>
-                  <span className="hidden h-10 w-10 items-center justify-center rounded-xl bg-[#A66BFF]/15 text-royal sm:flex">
+                  <span className="hidden h-10 w-10 items-center justify-center rounded-xl bg-[#FFF0E5] text-[#F47721] sm:flex">
                     <Send size={17} />
                   </span>
                 </div>
@@ -329,7 +329,7 @@ export default function Contact() {
                     </p>
                     <button type="submit" className="btn btn-primary shrink-0" disabled={submitting}>
                       {submitting ? <Spinner size={16} /> : <Send size={15} />}
-                      {submitting ? 'Sending…' : 'Send message'}
+                      {submitting ? 'Sendingâ€¦' : 'Send message'}
                     </button>
                   </div>
                 </form>
@@ -338,19 +338,19 @@ export default function Contact() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-[#242229] p-6 shadow-card sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-white p-6 shadow-card sm:flex-row sm:items-center">
           <div>
-            <h2 className="font-display text-lg font-semibold text-white">Prefer a direct conversation?</h2>
+            <h2 className="font-display text-lg font-semibold text-navy-900">Prefer a direct conversation?</h2>
             <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-muted">
               Message us on WhatsApp with the publication title you are considering. We will confirm the live position
-              availability and share the publisher’s current details.
+              availability and share the publisherâ€™s current details.
             </p>
           </div>
           <a
             href={whatsappLink(settings.whatsapp, settings.whatsapp_message)}
             target="_blank"
             rel="noreferrer"
-            className="btn bg-royal text-white hover:bg-royal-600"
+            className="btn bg-[#F47721] text-white hover:bg-[#DF6417]"
           >
             <MessageCircle size={16} /> WhatsApp enquiry
           </a>
@@ -359,3 +359,4 @@ export default function Contact() {
     </div>
   );
 }
+

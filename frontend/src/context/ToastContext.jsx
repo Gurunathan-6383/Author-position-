@@ -16,8 +16,8 @@ const TONE = {
   },
   info: {
     icon: Info,
-    bar: 'bg-royal',
-    iconClass: 'text-royal bg-[#A66BFF]/15',
+    bar: 'bg-[#F47721]',
+    iconClass: 'text-[#F47721] bg-[#FFF0E5]',
   },
 };
 
@@ -72,7 +72,7 @@ export function ToastProvider({ children }) {
           return (
             <div
               key={item.id}
-              className="pointer-events-auto relative overflow-hidden rounded-xl border border-line bg-[#242229] p-3.5 pr-10 shadow-lift animate-slide-in"
+              className="pointer-events-auto relative overflow-hidden rounded-xl border border-line bg-white p-3.5 pr-10 shadow-lift animate-slide-in"
             >
               <span className={`absolute inset-y-0 left-0 w-1 ${tone.bar}`} />
               <div className="flex items-start gap-3">
@@ -89,7 +89,7 @@ export function ToastProvider({ children }) {
               <button
                 type="button"
                 onClick={() => dismiss(item.id)}
-                className="absolute right-2.5 top-2.5 rounded-md p-1 text-muted transition hover:bg-[#A66BFF]/15 hover:text-[#C49BFF]"
+                className="absolute right-2.5 top-2.5 rounded-md p-1 text-muted transition hover:bg-[#FFF0E5] hover:text-[#DF6417]"
                 aria-label="Dismiss notification"
               >
                 <X size={14} />

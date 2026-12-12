@@ -1,22 +1,24 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 
 export default function PageHero({ eyebrow, title, description, breadcrumb, children }) {
   return (
-    <section className="relative overflow-hidden bg-navy-fade text-white">
-      <div className="absolute inset-0 hero-grid opacity-60" />
-      <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-royal-400/20 blur-3xl" />
-      <div className="absolute -bottom-24 left-1/4 h-64 w-64 rounded-full bg-gold/10 blur-3xl" />
-      <div className="container-x relative py-11 sm:py-14">
+    <section className="relative overflow-hidden border-b border-line bg-[#F6F2EC]">
+      <div className="absolute inset-0 hero-grid opacity-70" />
+      <div className="absolute -right-16 -top-20 h-72 w-72 rounded-full bg-[#FFF0E5]/70 blur-3xl" />
+      <div className="absolute -left-10 bottom-0 h-48 w-48 rounded-full bg-[#FBE8D8]/80 blur-2xl" />
+      <div className="absolute right-10 top-10 hidden h-24 w-24 rotate-12 rounded-3xl border border-[#F47721]/15 sm:block" />
+      <div className="absolute bottom-10 right-1/4 hidden h-3 w-3 rounded-full bg-[#F47721]/40 sm:block" />
+      <div className="container-x relative py-12 sm:py-16">
         {breadcrumb ? (
-          <nav className="mb-4 flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-[#B8B8B8]" aria-label="Breadcrumb">
-            <Link to="/" className="hover:text-white">Home</Link>
+          <nav className="mb-5 flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-muted" aria-label="Breadcrumb">
+            <Link to="/" className="hover:text-[#DF6417]">Home</Link>
             {breadcrumb.map((item) => (
               <span key={item.label} className="flex items-center gap-1.5">
-                <span className="text-[#45404D]">/</span>
+                <span className="text-line">/</span>
                 {item.to ? (
-                  <Link to={item.to} className="hover:text-white">{item.label}</Link>
+                  <Link to={item.to} className="hover:text-[#DF6417]">{item.label}</Link>
                 ) : (
-                  <span className="text-white">{item.label}</span>
+                  <span className="text-navy-900">{item.label}</span>
                 )}
               </span>
             ))}
@@ -24,17 +26,17 @@ export default function PageHero({ eyebrow, title, description, breadcrumb, chil
         ) : null}
 
         {eyebrow ? (
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#45404D] bg-[#242229] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#D1D1D1]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#FFF21A]" />
+          <span className="eyebrow">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#F47721]" />
             {eyebrow}
           </span>
         ) : null}
 
-        <h1 className="mt-4 max-w-3xl font-display text-[32px] font-semibold leading-[1.12] tracking-[-0.015em] text-white text-balance sm:text-[42px]">
+        <h1 className="mt-5 max-w-3xl font-display text-[34px] font-semibold leading-[1.12] tracking-[-0.02em] text-navy-900 text-balance sm:text-[44px]">
           {title}
         </h1>
         {description ? (
-          <p className="mt-3 max-w-2xl text-[14.5px] leading-relaxed text-[#D1D1D1] sm:text-[15.5px]">
+          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#4B4843] sm:text-[16px]">
             {description}
           </p>
         ) : null}
@@ -43,3 +45,4 @@ export default function PageHero({ eyebrow, title, description, breadcrumb, chil
     </section>
   );
 }
+

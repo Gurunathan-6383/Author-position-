@@ -14,9 +14,9 @@ import { useSettings } from '../../context/SettingsContext';
 import { formatMoney } from '../../lib/format';
 
 const LEVEL_STYLES = {
-  SCI: 'bg-royal-100 text-[#C49BFF] border-royal-200',
-  SCIE: 'bg-navy-50 text-white border-navy-100',
-  Scopus: 'bg-[#A66BFF]/15 text-[#C49BFF] border-royal-100',
+  SCI: 'bg-[#FFF0E5] text-[#F47721] border-[#F47721]/20',
+  SCIE: 'bg-navy-50 text-navy-900 border-navy-100',
+  Scopus: 'bg-[#FFF0E5] text-[#F47721] border-[#F47721]/15',
   EI: 'bg-gold/20 text-navy border-gold/40',
 };
 
@@ -24,18 +24,18 @@ export default function ResearchPaperCard({ paper }) {
   const { settings } = useSettings();
   const available = paper.available_positions || [];
   const fullyBooked = available.length === 0;
-  const levelStyle = LEVEL_STYLES[paper.publication_level] || 'bg-navy-50 text-white border-navy-100';
+  const levelStyle = LEVEL_STYLES[paper.publication_level] || 'bg-navy-50 text-navy-900 border-navy-100';
 
   return (
     <article className="card card-hover group flex flex-col overflow-hidden">
       <div className="flex gap-4 p-5 pb-4">
-        <div className="relative flex h-[104px] w-[80px] flex-none flex-col justify-between overflow-hidden rounded-lg bg-gradient-to-br from-navy-700 via-navy-800 to-navy-900 p-2.5 text-white shadow-md">
+        <div className="relative flex h-[104px] w-[80px] flex-none flex-col justify-between overflow-hidden rounded-lg bg-gradient-to-br from-[#F7F1EA] via-[#F2EAE1] to-[#ECDDD0] p-2.5 text-navy-900 shadow-md">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_10%,rgba(255,255,255,0.18),transparent_50%)]" />
-          <FileText size={17} className="relative text-gold" />
+          <FileText size={17} className="relative text-[#F47721]" />
           <div className="relative">
-            <p className="text-[7px] font-bold uppercase tracking-[0.2em] text-[#B8B8B8]">Journal</p>
+            <p className="text-[7px] font-bold uppercase tracking-[0.2em] text-muted">Journal</p>
             <p className="mt-1 text-[11px] font-semibold leading-tight">{paper.publication_level}</p>
-            {paper.quartile ? <p className="text-[9px] font-medium text-[#D1D1D1]">{paper.quartile}</p> : null}
+            {paper.quartile ? <p className="text-[9px] font-medium text-muted">{paper.quartile}</p> : null}
           </div>
         </div>
 
@@ -50,8 +50,8 @@ export default function ResearchPaperCard({ paper }) {
             {fullyBooked ? <span className="badge badge-slate">Fully booked</span> : null}
           </div>
 
-          <h3 className="mt-2.5 line-clamp-2 font-display text-[17px] font-semibold leading-snug text-white">
-            <Link to={`/research-papers/${paper.id}`} className="transition group-hover:text-royal">
+          <h3 className="mt-2.5 line-clamp-2 font-display text-[17px] font-semibold leading-snug text-navy-900">
+            <Link to={`/research-papers/${paper.id}`} className="transition group-hover:text-[#F47721]">
               {paper.title}
             </Link>
           </h3>
@@ -65,7 +65,7 @@ export default function ResearchPaperCard({ paper }) {
                 target="_blank"
                 rel="noreferrer"
                 onClick={(event) => event.stopPropagation()}
-                className="shrink-0 text-royal hover:text-[#C49BFF]"
+                className="shrink-0 text-[#F47721] hover:text-[#DF6417]"
                 title="Open journal page"
                 aria-label="Open target journal page"
               >
@@ -78,28 +78,28 @@ export default function ResearchPaperCard({ paper }) {
 
       <div className="mx-5 grid grid-cols-2 gap-2 rounded-xl border border-line/70 bg-light p-3">
         <div className="flex items-start gap-2">
-          <Clock3 size={13} className="mt-0.5 shrink-0 text-royal" />
+          <Clock3 size={13} className="mt-0.5 shrink-0 text-[#F47721]" />
           <div className="min-w-0">
             <p className="text-[9px] font-bold uppercase tracking-wider text-muted">Acceptance</p>
             <p className="truncate text-[11px] font-semibold text-ink">{paper.acceptance_duration}</p>
           </div>
         </div>
         <div className="flex items-start gap-2">
-          <CalendarClock size={13} className="mt-0.5 shrink-0 text-royal" />
+          <CalendarClock size={13} className="mt-0.5 shrink-0 text-[#F47721]" />
           <div className="min-w-0">
             <p className="text-[9px] font-bold uppercase tracking-wider text-muted">Publication</p>
             <p className="truncate text-[11px] font-semibold text-ink">{paper.publication_duration}</p>
           </div>
         </div>
         <div className="flex items-start gap-2">
-          <ShieldCheck size={13} className="mt-0.5 shrink-0 text-royal" />
+          <ShieldCheck size={13} className="mt-0.5 shrink-0 text-[#F47721]" />
           <div className="min-w-0">
             <p className="text-[9px] font-bold uppercase tracking-wider text-muted">Payment</p>
             <p className="truncate text-[11px] font-semibold text-ink">{paper.payment_terms}</p>
           </div>
         </div>
         <div className="flex items-start gap-2">
-          <Users size={13} className="mt-0.5 shrink-0 text-royal" />
+          <Users size={13} className="mt-0.5 shrink-0 text-[#F47721]" />
           <div className="min-w-0">
             <p className="text-[9px] font-bold uppercase tracking-wider text-muted">Open positions</p>
             <p className="truncate text-[11px] font-semibold text-ink">
@@ -120,7 +120,7 @@ export default function ResearchPaperCard({ paper }) {
                 className={
                   position.status === 'available'
                     ? 'font-medium text-ink'
-                    : 'text-muted/60 line-through decoration-line'
+                    : 'text-muted/60 line-through decoration-line/80'
                 }
               >
                 {position.position_label.replace(' Author', '')}
@@ -128,7 +128,7 @@ export default function ResearchPaperCard({ paper }) {
               <span className="flex items-center gap-1.5">
                 <span
                   className={
-                    position.status === 'available' ? 'font-semibold text-white' : 'text-muted/60'
+                    position.status === 'available' ? 'font-semibold text-navy-900' : 'text-muted/60'
                   }
                 >
                   {formatMoney(position.price, settings.currency_symbol)}
@@ -137,8 +137,8 @@ export default function ResearchPaperCard({ paper }) {
                   <span
                     className={`rounded px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wide ${
                       position.status === 'pending'
-                        ? 'bg-[#A66BFF] text-white'
-                        : 'bg-[#302B38] text-[#B8B8B8] border border-[#45404D]'
+                        ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                        : 'bg-[#F5F3EF] text-muted border border-line'
                     }`}
                   >
                     {position.status === 'pending' ? 'Hold' : 'Filled'}
@@ -155,7 +155,7 @@ export default function ResearchPaperCard({ paper }) {
           <p className="text-[9px] font-bold uppercase tracking-wider text-muted">
             {fullyBooked ? 'Availability' : 'Starting from'}
           </p>
-          <p className="text-[17px] font-bold text-white">
+          <p className="text-[17px] font-bold text-navy-900">
             {fullyBooked ? 'Fully booked' : formatMoney(paper.from_price, settings.currency_symbol)}
           </p>
         </div>

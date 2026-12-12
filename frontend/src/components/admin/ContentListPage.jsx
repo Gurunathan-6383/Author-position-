@@ -38,7 +38,7 @@ function PositionPill({ position, onClick, disabled }) {
     position.status === 'available'
       ? 'border-gold/50 bg-gold/20 text-navy'
       : position.status === 'pending'
-        ? 'border-royal-200 bg-[#A66BFF]/15 text-[#C49BFF]'
+        ? 'border-[#F47721]/20 bg-[#FFF0E5] text-[#F47721]'
         : 'border-navy-100 bg-navy/5 text-muted';
   const label = position.status === 'available' ? 'Available' : position.status === 'pending' ? 'On hold' : 'Filled';
   return (
@@ -164,7 +164,7 @@ export default function ContentListPage({ type }) {
     <div className="space-y-5">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-white">{config.plural}</h1>
+          <h1 className="font-display text-2xl font-semibold text-navy-900">{config.plural}</h1>
           <p className="mt-1 text-[12.5px] text-muted">
             {isChapter
               ? 'Manage chapter listings, publisher links, per-position prices and live availability.'
@@ -177,7 +177,7 @@ export default function ContentListPage({ type }) {
         </button>
       </div>
 
-      <div className="rounded-2xl border border-line bg-[#242229] p-4 shadow-card">
+      <div className="rounded-2xl border border-line bg-white p-4 shadow-card">
         <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
           <div className="relative w-full xl:max-w-md">
             <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
@@ -298,7 +298,7 @@ export default function ContentListPage({ type }) {
                               className="h-[62px] w-[46px]"
                             />
                           ) : (
-                            <span className="flex h-[62px] w-[46px] shrink-0 items-center justify-center rounded-md bg-[#A66BFF]/15 text-royal">
+                            <span className="flex h-[62px] w-[46px] shrink-0 items-center justify-center rounded-md bg-[#FFF0E5] text-[#F47721]">
                               <FileText size={20} />
                             </span>
                           )}
@@ -306,7 +306,7 @@ export default function ContentListPage({ type }) {
                             <Link
                               to={`${config.publicListPath}/${listing.id}`}
                               target="_blank"
-                              className="line-clamp-2 text-[12.5px] font-semibold leading-snug text-white hover:text-royal"
+                              className="line-clamp-2 text-[12.5px] font-semibold leading-snug text-navy-900 hover:text-[#F47721]"
                             >
                               {listing.title}
                             </Link>
@@ -330,10 +330,10 @@ export default function ContentListPage({ type }) {
                       <td>
                         <div className="space-y-1 text-[11px] text-muted">
                           <p className="flex items-center gap-1.5">
-                            <CheckCircle2 size={11} className="text-royal" /> {listing.acceptance_duration}
+                            <CheckCircle2 size={11} className="text-[#F47721]" /> {listing.acceptance_duration}
                           </p>
                           <p className="flex items-center gap-1.5">
-                            <CalendarClock size={11} className="text-royal" /> {listing.publication_duration}
+                            <CalendarClock size={11} className="text-[#F47721]" /> {listing.publication_duration}
                           </p>
                         </div>
                       </td>
@@ -363,7 +363,7 @@ export default function ContentListPage({ type }) {
                           to={`/admin/enquiries?type=${listing.publication_type || type}&search=${encodeURIComponent(listing.title)}`}
                           className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-[10.5px] font-semibold ${
                             Number(listing.active_enquiries) > 0
-                              ? 'bg-[#A66BFF]/15 text-[#C49BFF]'
+                              ? 'bg-[#FFF0E5] text-[#F47721]'
                               : 'bg-navy/5 text-muted'
                           }`}
                         >

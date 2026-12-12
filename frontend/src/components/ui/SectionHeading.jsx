@@ -19,19 +19,14 @@ export default function SectionHeading({
     >
       <div className={align === 'center' ? 'mx-auto max-w-2xl' : 'max-w-2xl'}>
         {eyebrow ? (
-          <span
-            className={classNames(
-              'eyebrow',
-              light && 'border-white/15 bg-white/10 text-white/80'
-            )}
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+          <span className="eyebrow">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#F47721]" />
             {eyebrow}
           </span>
         ) : null}
-        <h2 className={classNames('section-title mt-3 text-balance', light && '!text-white')}>{title}</h2>
+        <h2 className={classNames('section-title mt-3 text-balance')}>{title}</h2>
         {description ? (
-          <p className={classNames('section-copy', light && '!text-[#D1D1D1]')}>{description}</p>
+          <p className={classNames('section-copy')}>{description}</p>
         ) : null}
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}

@@ -1,140 +1,105 @@
-import { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ArrowRight, Mail, Menu, MessageCircle, Phone, ShieldCheck, X } from 'lucide-react';
+﻿import { useState } from 'react';
+import { NavLink } from 'react-router-dom';
+import { Mail, Menu, Phone, X } from 'lucide-react';
 import Logo from '../ui/Logo';
 import { useSettings } from '../../context/SettingsContext';
-import { classNames, whatsappLink } from '../../lib/format';
-
-const NAV_ITEMS = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/book-chapters', label: 'Book Chapters' },
-  { to: '/research-papers', label: 'Research Paper Titles' },
-  { to: '/contact', label: 'Contact Us' },
-];
+import { NAV_ITEMS } from '../../lib/constants';
+import { classNames } from '../../lib/format';
 
 export default function Header() {
   const { settings } = useSettings();
-  const location = useLocation();
   const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    setOpen(false);
-  }, [location.pathname]);
-
   return (
-    <>
-      <div className="hidden border-b border-white/10 bg-navy-900 text-[#D1D1D1] sm:block">
-        <div className="container-x flex h-9 items-center justify-between gap-4 text-[11.5px] font-medium">
-          <div className="flex items-center gap-5">
-            <a href={`mailto:${settings.email}`} className="inline-flex items-center gap-1.5 hover:text-white">
-              <Mail size={12} /> {settings.email}
+    <header className="sticky top-0 z-50">
+      <div className="hidden border-b border-[#E5E0D8] bg-[#F7F5F1] text-[#171717] sm:block">
+        <div className="container-x flex min-h-10 items-center justify-between gap-4 py-2 text-[12px] font-medium">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <a href={`mailto:${settings.email}`} className="inline-flex items-center gap-2 text-[#171717] hover:text-[#DF6417]">
+              <Mail size={14} className="text-[#F47721]" />
+              <span>{settings.email}</span>
             </a>
-            <a href={`tel:${settings.mobile}`} className="inline-flex items-center gap-1.5 hover:text-white">
-              <Phone size={12} /> {settings.mobile}
+            <a href={`tel:${settings.mobile}`} className="inline-flex items-center gap-2 text-[#171717] hover:text-[#DF6417]">
+              <Phone size={14} className="text-[#F47721]" />
+              <span>{settings.mobile}</span>
             </a>
-          </div>
-          <div className="flex items-center gap-5">
-            <span className="inline-flex items-center gap-1.5 text-[#D1D1D1]">
-              <ShieldCheck size={13} className="text-gold" />
-              Payment only after acceptance
-            </span>
-            <span className="h-3 w-px bg-white/15" />
-            <Link to="/admin/login" className="hover:text-white">
-              Admin
-            </Link>
           </div>
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-navy/95 backdrop-blur supports-[backdrop-filter]:bg-navy/90">
-        <div className="container-x flex h-[70px] items-center justify-between gap-4">
-          <Logo light />
+      <div className="border-b border-[#E5E0D8] bg-white/96 shadow-[0_1px_2px_rgba(17,17,17,0.04)] backdrop-blur">
+        <div className="container-x flex min-h-[76px] items-center justify-between gap-4 py-3">
+          <Logo className="shrink-0" />
 
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
             {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
-                end={item.end}
+                end={item.to === '/'}
                 className={({ isActive }) =>
-                  classNames('nav-link', isActive && 'nav-link-active font-semibold')
+                  classNames(
+                    'relative rounded-lg px-3 py-2 text-sm font-semibold transition',
+                    isActive
+                      ? 'bg-[#FFF0E5] text-[#171717]'
+                      : 'text-[#171717] hover:bg-[#FFF7F1] hover:text-[#171717]'
+                  )
                 }
               >
-                {item.label}
+                {({ isActive }) => (
+                  <span className="relative">
+                    {item.navLabel || item.label}
+                    {isActive ? <span className="absolute -bottom-2 left-0 right-0 h-0.5 rounded-full bg-[#F47721]" /> : null}
+                  </span>
+                )}
               </NavLink>
             ))}
           </nav>
 
-          <div className="hidden items-center gap-2.5 lg:flex">
-            <a
-              href={whatsappLink(settings.whatsapp, settings.whatsapp_message)}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-outline btn-sm"
-            >
-              <MessageCircle size={15} className="text-royal" />
-              WhatsApp
-            </a>
-            <Link to="/book-chapters" className="btn btn-primary btn-sm">
-              Reserve a position
-              <ArrowRight size={15} />
-            </Link>
-          </div>
-
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 text-white transition hover:bg-white/10 lg:hidden"
-            onClick={() => setOpen((value) => !value)}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5E0D8] bg-white text-[#171717] hover:bg-[#F7F5F1] lg:hidden"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
           >
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
 
         {open ? (
-          <div className="border-t border-white/10 bg-navy lg:hidden">
-            <nav className="container-x flex flex-col gap-1 py-4" aria-label="Mobile navigation">
-              {NAV_ITEMS.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.end}
-                  className={({ isActive }) =>
-                    classNames(
-                      'rounded-xl px-3.5 py-2.5 text-sm font-medium text-white/75 transition hover:bg-white/10 hover:text-white',
-                      isActive && 'bg-white/10 text-gold'
-                    )
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ))}
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                <a
-                  href={whatsappLink(settings.whatsapp, settings.whatsapp_message)}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-outline btn-sm"
-                >
-                  <MessageCircle size={15} className="text-royal" /> WhatsApp
+          <div className="border-t border-[#E5E0D8] bg-white lg:hidden">
+            <div className="container-x py-4">
+              <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
+                {NAV_ITEMS.map((item) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    end={item.to === '/'}
+                    onClick={() => setOpen(false)}
+                    className={({ isActive }) =>
+                      classNames(
+                        'rounded-xl px-3.5 py-3 text-sm font-semibold transition',
+                        isActive ? 'bg-[#FFF0E5] text-[#171717]' : 'text-[#171717] hover:bg-[#F7F5F1]'
+                      )
+                    }
+                  >
+                    {item.navLabel || item.label}
+                  </NavLink>
+                ))}
+              </nav>
+              <div className="mt-4 space-y-2 border-t border-[#E5E0D8] pt-4 text-sm">
+                <a href={`mailto:${settings.email}`} className="flex items-center gap-2 text-[#171717]">
+                  <Mail size={15} className="text-[#F47721]" /> {settings.email}
                 </a>
-                <Link to="/book-chapters" className="btn btn-primary btn-sm">
-                  Reserve <ArrowRight size={15} />
-                </Link>
-              </div>
-              <div className="mt-3 flex flex-col gap-1.5 border-t border-white/10 pt-3 text-xs text-[#B8B8B8]">
-                <a href={`mailto:${settings.email}`} className="inline-flex items-center gap-2">
-                  <Mail size={13} /> {settings.email}
-                </a>
-                <a href={`tel:${settings.mobile}`} className="inline-flex items-center gap-2">
-                  <Phone size={13} /> {settings.mobile}
+                <a href={`tel:${settings.mobile}`} className="flex items-center gap-2 text-[#171717]">
+                  <Phone size={15} className="text-[#F47721]" /> {settings.mobile}
                 </a>
               </div>
-            </nav>
+            </div>
           </div>
         ) : null}
-      </header>
-    </>
+      </div>
+    </header>
   );
 }

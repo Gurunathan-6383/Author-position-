@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+﻿import { useEffect, useMemo, useState } from 'react';
 import {
   BadgeCheck,
   Check,
@@ -201,7 +201,7 @@ export default function EnquiryModal({
             </button>
             <button type="submit" form="enquiry-form" className="btn btn-primary" disabled={submitting}>
               {submitting ? <Spinner size={16} /> : <ShieldCheck size={16} />}
-              {submitting ? 'Submitting enquiry…' : 'Submit enquiry'}
+              {submitting ? 'Submitting enquiryâ€¦' : 'Submit enquiry'}
             </button>
           </>
         )
@@ -210,10 +210,10 @@ export default function EnquiryModal({
       {success ? (
         <div>
           <div className="flex flex-col items-center text-center">
-            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#A66BFF]/15 text-[#C49BFF]">
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FFF0E5] text-[#F47721]">
               <CheckCircle2 size={28} />
             </span>
-            <h3 className="mt-4 font-display text-xl font-semibold text-white">Thank you, {form.full_name.split(' ')[0] || 'researcher'}!</h3>
+            <h3 className="mt-4 font-display text-xl font-semibold text-navy-900">Thank you, {form.full_name.split(' ')[0] || 'researcher'}!</h3>
             <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
               Your enquiry has been recorded. The selected position is reserved as <strong>Pending</strong> until the
               editorial desk approves it. No payment is required at this stage.
@@ -221,32 +221,32 @@ export default function EnquiryModal({
           </div>
 
           <div className="mt-6 overflow-hidden rounded-2xl border border-line">
-            <div className="flex flex-col gap-3 bg-navy px-5 py-4 text-white sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 bg-[#F6F2EC] px-5 py-4 text-navy-900 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#B8B8B8]">Your enquiry reference</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted">Your enquiry reference</p>
                 <p className="mt-1 font-mono text-lg font-semibold tracking-wide">{success.enquiry_code}</p>
               </div>
               <button
                 type="button"
                 onClick={copyReference}
-                className="inline-flex items-center gap-2 self-start rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-xs font-semibold text-white transition hover:bg-white/10 sm:self-auto"
+                className="inline-flex items-center gap-2 self-start rounded-lg border border-line bg-white px-3 py-2 text-xs font-semibold text-navy-900 transition hover:bg-[#FFF0E5] sm:self-auto"
               >
-                {copied ? <Check size={14} className="text-gold" /> : <Copy size={14} />}
+                {copied ? <Check size={14} className="text-[#F47721]" /> : <Copy size={14} />}
                 {copied ? 'Copied' : 'Copy reference'}
               </button>
             </div>
-            <dl className="divide-y divide-line bg-[#242229] px-5 py-2 text-sm">
+            <dl className="divide-y divide-line bg-white px-5 py-2 text-sm">
               <div className="flex items-start justify-between gap-4 py-2.5">
                 <dt className="text-muted">Publication</dt>
                 <dd className="max-w-[62%] text-right font-medium text-ink">{listing.title}</dd>
               </div>
               <div className="flex items-center justify-between gap-4 py-2.5">
                 <dt className="text-muted">Author position</dt>
-                <dd className="font-semibold text-white">{success.position_label}</dd>
+                <dd className="font-semibold text-navy-900">{success.position_label}</dd>
               </div>
               <div className="flex items-center justify-between gap-4 py-2.5">
                 <dt className="text-muted">Position price</dt>
-                <dd className="font-semibold text-white">
+                <dd className="font-semibold text-navy-900">
                   {formatFee(success.price, settings.currency_symbol)}
                 </dd>
               </div>
@@ -259,9 +259,9 @@ export default function EnquiryModal({
             </dl>
           </div>
 
-          <div className="mt-5 rounded-xl border border-royal-100 bg-[#A66BFF]/15 p-4">
-            <p className="flex items-center gap-2 text-[13px] font-semibold text-white">
-              <Info size={15} className="text-royal" /> What happens next
+          <div className="mt-5 rounded-xl border border-[#F47721]/15 bg-[#FFF0E5] p-4">
+            <p className="flex items-center gap-2 text-[13px] font-semibold text-navy-900">
+              <Info size={15} className="text-[#F47721]" /> What happens next
             </p>
             <ol className="mt-2 space-y-1.5 text-[12.5px] leading-relaxed text-muted">
               <li>1. Our editorial desk verifies the position and contacts you on WhatsApp or email.</li>
@@ -282,11 +282,11 @@ export default function EnquiryModal({
               <span className="badge badge-navy">{listing.quartile || 'Quartile not listed'}</span>
               <span className="badge badge-slate">{availablePositions.length} positions open</span>
             </div>
-            <h3 className="mt-2 font-display text-[16px] font-semibold leading-snug text-white">
+            <h3 className="mt-2 font-display text-[16px] font-semibold leading-snug text-navy-900">
               {listing.title}
             </h3>
             <p className="mt-1 text-xs text-muted">
-              {config.subtitleLabel}: {listing[config.subtitleField]}
+              Details: {listing.book_name || listing.target_journal || listing.publisher_name || 'Publication'}
             </p>
           </div>
 
@@ -301,7 +301,7 @@ export default function EnquiryModal({
             </div>
 
             {availablePositions.length === 0 ? (
-              <div className="rounded-xl border border-royal-200 bg-[#A66BFF]/15 p-4 text-sm text-[#C49BFF]">
+              <div className="rounded-xl border border-[#F47721]/20 bg-[#FFF0E5] p-4 text-sm text-[#F47721]">
                 Every position for this publication is currently reserved. Please choose another title.
               </div>
             ) : (
@@ -318,17 +318,17 @@ export default function EnquiryModal({
                       }}
                       className={`rounded-xl border p-3 text-left transition ${
                         active
-                          ? 'border-[#FFF21A] bg-[#FFF21A] text-[#171717] ring-2 ring-[#FFF21A]/40'
-                          : 'border-[#A66BFF]/60 bg-[#19191D] text-white hover:border-[#FFF21A] hover:bg-[#302B38]'
+                          ? 'border-[#F47721] bg-[#F47721] text-white ring-2 ring-[#F47721]/20'
+                          : 'border-[#F47721]/30 bg-white text-navy-900 hover:border-[#F47721] hover:bg-[#F5F3EF]'
                       }`}
                     >
                       <span className="flex items-center justify-between gap-2">
-                        <span className={`text-xs font-semibold ${active ? 'text-[#171717]' : 'text-white'}`}>
+                        <span className={`text-xs font-semibold ${active ? 'text-white' : 'text-navy-900'}`}>
                           {position.position_label}
                         </span>
-                        {active ? <CheckCircle2 size={15} className="text-[#171717]" /> : null}
+                        {active ? <CheckCircle2 size={15} className="text-navy-900" /> : null}
                       </span>
-                      <span className={`mt-1 block text-[13px] font-bold ${active ? 'text-[#171717]' : 'text-white'}`}>
+                      <span className={`mt-1 block text-[13px] font-bold ${active ? 'text-white' : 'text-navy-900'}`}>
                         {formatFee(position.price, settings.currency_symbol)}
                       </span>
                     </button>
@@ -340,7 +340,7 @@ export default function EnquiryModal({
           </div>
 
           <div className="mt-6 border-t border-line pt-5">
-            <h4 className="text-sm font-semibold text-white">Your details</h4>
+            <h4 className="text-sm font-semibold text-navy-900">Your details</h4>
             <p className="mt-0.5 text-xs text-muted">We use these details only to process this publication enquiry.</p>
 
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -436,8 +436,8 @@ export default function EnquiryModal({
             <div className="flex items-start justify-between gap-3">
               <p className="text-[11px] font-bold uppercase tracking-wider text-muted">Enquiry summary</p>
               {selectedPosition ? (
-                <p className="text-sm font-bold text-white">
-                  {selectedPosition.position_label} · {formatFee(selectedPosition.price, settings.currency_symbol)}
+                <p className="text-sm font-bold text-navy-900">
+                  {selectedPosition.position_label} Â· {formatFee(selectedPosition.price, settings.currency_symbol)}
                 </p>
               ) : null}
             </div>
@@ -462,3 +462,4 @@ export default function EnquiryModal({
     </Modal>
   );
 }
+

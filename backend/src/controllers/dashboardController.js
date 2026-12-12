@@ -5,17 +5,21 @@ function monthKey(date) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
 }
 
-const getStats = asyncHandler(async (req, res) => {
+const overview = asyncHandler(async (req, res) => {
   const [[contentCounts]] = await pool.query(
     `SELECT
-      (SELECT COUNT(*) FROM book_chapters) AS total_chapters,
-      (SELECT COUNT(*) FROM research_papers) AS total_papers`
+      (SELECT COUNT(*) FROM book_chapters WHERE (is_archived = 0 OR is_archived IS NULL)) AS total_chapters,
+      (SELECT COUNT(*) FROM research_papers WHERE (is_archived = 0 OR is_archived IS NULL)) AS total_publications,
+      (SELECT COUNT(*) FROM research_papers WHERE category='journal_publication' AND (is_archived = 0 OR is_archived IS NULL)) AS total_journals,
+      (SELECT COUNT(*) FROM research_papers WHERE category='book_isbn_publication' AND (is_archived = 0 OR is_archived IS NULL)) AS total_book_isbn,
+      (SELECT COUNT(*) FROM research_papers WHERE category='conference_publication' AND (is_archived = 0 OR is_archived IS NULL)) AS total_conference,
+      (SELECT COUNT(*) FROM research_papers WHERE category='patent' AND (is_archived = 0 OR is_archived IS NULL)) AS total_patents`
   );
 
   const [positionRows] = await pool.query(
-    `SELECT status, COUNT(*) AS total FROM book_chapter_positions GROUP BY status
+    `SELECT p.status, COUNT(*) AS total FROM book_chapter_positions p JOIN book_chapters c ON c.id=p.book_chapter_id WHERE (c.is_archived = 0 OR c.is_archived IS NULL) GROUP BY p.status
      UNION ALL
-     SELECT status, COUNT(*) AS total FROM research_paper_positions GROUP BY status`
+     SELECT p.status, COUNT(*) AS total FROM research_paper_positions p JOIN research_papers r ON r.id=p.research_paper_id WHERE (r.is_archived = 0 OR r.is_archived IS NULL) GROUP BY p.status`
   );
 
   const positionCounts = { available: 0, pending: 0, booked: 0, total: 0 };
@@ -24,18 +28,14 @@ const getStats = asyncHandler(async (req, res) => {
     positionCounts.total += Number(row.total);
   }
 
-  const [enquiryStatusRows] = await pool.query(
-    `SELECT status, COUNT(*) AS total FROM client_enquiries GROUP BY status`
-  );
+  const [enquiryStatusRows] = await pool.query(`SELECT status, COUNT(*) AS total FROM client_enquiries GROUP BY status`);
   const enquiryCounts = { pending: 0, approved: 0, rejected: 0, booked: 0, total: 0 };
   for (const row of enquiryStatusRows) {
     enquiryCounts[row.status] = Number(row.total);
     enquiryCounts.total += Number(row.total);
   }
 
-  const [[messageCounts]] = await pool.query(
-    `SELECT COUNT(*) AS total, COALESCE(SUM(status = 'new'), 0) AS unread FROM contact_messages`
-  );
+  const [[messageCounts]] = await pool.query(`SELECT COUNT(*) AS total, COALESCE(SUM(status = 'new'), 0) AS unread FROM contact_messages`);
 
   const [recentEnquiries] = await pool.query(
     `SELECT id, enquiry_code, full_name, email, mobile, publication_type, title_snapshot,
@@ -61,24 +61,22 @@ const getStats = asyncHandler(async (req, res) => {
   cursor.setMonth(cursor.getMonth() - 5);
   for (let i = 0; i < 6; i += 1) {
     const key = monthKey(cursor);
-    monthly.push({
-      month: key,
-      label: cursor.toLocaleString('en-IN', { month: 'short' }),
-      total: monthlyMap.get(key) || 0,
-    });
+    monthly.push({ month: key, label: cursor.toLocaleString('en-IN', { month: 'short' }), total: monthlyMap.get(key) || 0 });
     cursor.setMonth(cursor.getMonth() + 1);
   }
 
-  const occupancyRate =
-    positionCounts.total > 0
-      ? Math.round(((positionCounts.booked + positionCounts.pending) / positionCounts.total) * 100)
-      : 0;
+  const occupancyRate = positionCounts.total > 0 ? Math.round(((positionCounts.booked + positionCounts.pending) / positionCounts.total) * 100) : 0;
 
   res.json({
     data: {
       stats: {
         total_chapters: Number(contentCounts.total_chapters),
-        total_papers: Number(contentCounts.total_papers),
+        total_papers: Number(contentCounts.total_publications), // backward compat
+        total_publications: Number(contentCounts.total_publications),
+        total_journals: Number(contentCounts.total_journals),
+        total_book_isbn: Number(contentCounts.total_book_isbn),
+        total_conference: Number(contentCounts.total_conference),
+        total_patents: Number(contentCounts.total_patents),
         total_positions: positionCounts.total,
         available_positions: positionCounts.available,
         pending_positions: positionCounts.pending,
@@ -99,4 +97,4 @@ const getStats = asyncHandler(async (req, res) => {
   });
 });
 
-module.exports = { getStats };
+module.exports = { overview, getStats: overview };

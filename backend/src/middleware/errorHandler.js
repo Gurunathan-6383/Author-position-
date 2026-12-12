@@ -1,16 +1,12 @@
 const ApiError = require('../utils/ApiError');
 const env = require('../config/env');
-
 function notFoundHandler(req, res, next) {
   next(ApiError.notFound(`Route ${req.method} ${req.originalUrl} not found`));
 }
-
-// eslint-disable-next-line no-unused-vars
 function errorHandler(error, req, res, next) {
   let statusCode = error.statusCode || 500;
   let message = error.message || 'Something went wrong';
   let details = error.details;
-
   if (error.code === 'ER_DUP_ENTRY') {
     statusCode = 409;
     if (/position_lock/i.test(error.sqlMessage || error.message || '')) {
@@ -34,17 +30,13 @@ function errorHandler(error, req, res, next) {
     statusCode = 400;
     message = 'Malformed JSON request body.';
   }
-
   if (statusCode >= 500) {
-    // eslint-disable-next-line no-console
     console.error('[api] Unhandled error:', error);
   }
-
   res.status(statusCode).json({
     message,
     ...(details ? { errors: details } : {}),
     ...(env.nodeEnv === 'development' && statusCode >= 500 ? { stack: error.stack } : {}),
   });
 }
-
 module.exports = { notFoundHandler, errorHandler };
