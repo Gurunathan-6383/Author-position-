@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const env = require('./config/env');
+const { normalizeOrigin } = require('./config/origins');
 const pool = require('./config/db');
 const publicRoutes = require('./routes/public.routes');
 const authRoutes = require('./routes/auth.routes');
@@ -15,17 +16,46 @@ app.use(
     crossOriginResourcePolicy: { policy: 'cross-origin' },
   })
 );
+const allowedOrigins = new Set(env.corsOrigin);
+
+if (env.nodeEnv !== 'production') {
+  // eslint-disable-next-line no-console
+  console.log(`[cors] ${allowedOrigins.size} allowed origin(s): ${env.corsOrigin.join(', ')}`);
+}
+
 const corsOptions = {
   origin: (origin, callback) => {
-    if (!origin || env.corsOrigin.includes(origin) || env.corsOrigin.includes('*')) {
+    // Non-browser requests (curl, server-to-server) have no Origin header.
+    if (!origin) {
       return callback(null, true);
     }
+
+    const normalized = normalizeOrigin(origin);
+    if (normalized && allowedOrigins.has(normalized)) {
+      return callback(null, true);
+    }
+
+    // Log the rejected origin, but never log secrets. The full allow-list is
+    // only printed outside production to avoid leaking deployment topology.
+    if (env.nodeEnv === 'production') {
+      // eslint-disable-next-line no-console
+      console.warn(`[cors] Rejected origin: ${origin} (not in ${allowedOrigins.size} allowed origins)`);
+    } else {
+      // eslint-disable-next-line no-console
+      console.warn(`[cors] Rejected origin: ${origin}`);
+      // eslint-disable-next-line no-console
+      console.warn(`[cors] Allowed origins: ${env.corsOrigin.join(', ')}`);
+    }
+
     const err = new Error('Origin not allowed by CORS');
     err.statusCode = 403;
+    err.code = 'CORS_ORIGIN_DENIED';
     return callback(err);
   },
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'Accept'],
+  optionsSuccessStatus: 204,
+  maxAge: 86400,
 };
 app.use(cors(corsOptions));
 app.options('*', cors(corsOptions));

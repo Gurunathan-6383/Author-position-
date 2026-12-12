@@ -1,5 +1,6 @@
 const path = require('path');
 const dotenv = require('dotenv');
+const { buildAllowedOrigins } = require('./origins');
 
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
@@ -11,27 +12,16 @@ function required(name, fallback) {
   return value;
 }
 
-const DEV_ORIGINS = [
-  'http://localhost:5173',
-  'http://localhost:5174',
-  'http://127.0.0.1:5173',
-  'http://127.0.0.1:5174',
-];
-
-const configuredOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5173')
-  .split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean);
-
 const nodeEnv = process.env.NODE_ENV || 'development';
+
+// Explicit, exact origins only. CORS_ORIGIN is merged with the known Vercel
+// frontend domains and local development origins. Wildcards are ignored.
+const corsOrigin = buildAllowedOrigins(process.env.CORS_ORIGIN);
 
 const env = {
   nodeEnv,
   port: Number(process.env.PORT || 4001),
-  corsOrigin:
-    nodeEnv === 'production'
-      ? configuredOrigins
-      : Array.from(new Set([...configuredOrigins, ...DEV_ORIGINS])),
+  corsOrigin,
 
   db: {
     host: process.env.DB_HOST || '127.0.0.1',
