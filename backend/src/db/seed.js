@@ -409,8 +409,8 @@ async function seedDemoContent(conn) {
          book_chapter_position_id, research_paper_position_id, position_lock_key,
          title_snapshot, subtitle_snapshot, position_label, position_number, price_at_enquiry,
          full_name, email, mobile, whatsapp, college, department, designation,
-         additional_requirements, status, reviewed_at, booked_at, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         additional_requirements, status, is_read, reviewed_at, booked_at, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         makeEnquiryCode(createdAt),
         sample.type,
@@ -433,6 +433,7 @@ async function seedDemoContent(conn) {
         sample.designation,
         sample.requirements,
         sample.status,
+        1,
         sample.status === 'pending' ? null : createdAt,
         sample.status === 'booked' ? createdAt : null,
         createdAt,
