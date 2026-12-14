@@ -111,21 +111,16 @@ export default function PublicationCategoryPage({ category }) {
                   <h2 className="mt-4 font-display text-[22px] font-semibold leading-snug text-[#111111]">
                     {item.title}
                   </h2>
-                  {category.isBookChapter ? (
-                    <div className="mt-3">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#666666]">BOOK PUBLISHER</p>
-                      <p className="mt-1 break-words text-[15px] font-medium leading-snug text-[#171717]">{item.publisher_name || '-'}</p>
-                    </div>
-                  ) : (
+                  {!category.isBookChapter ? (
                     <p className="mt-2 text-[14px] text-[#444444]">
                       {item.publisher_name || item.book_name || item.target_journal || 'Details available on request'}
                     </p>
-                  )}
+                  ) : null}
 
                   <div className="mt-5 space-y-2 text-[13px] text-[#444444]">
                     {category.isBookChapter ? (
                       <>
-                        <p><span className="font-semibold text-[#171717]">Indexing:</span> {item.indexing || '-'}</p>
+                        <p><span className="font-semibold text-[#171717]">Indexing:</span> {(item.indexing && item.indexing !== 'Scopus') ? item.indexing : 'Elsevier Database – Scopus Index'}</p>
                         <p><span className="font-semibold text-[#171717]">Acceptance:</span> {item.acceptance_duration || '-'}</p>
                         <p><span className="font-semibold text-[#171717]">Publication:</span> {item.publication_duration || '-'}</p>
                         <p><span className="font-semibold text-[#171717]">Indexing Duration:</span> {item.indexing_duration || '-'}</p>
@@ -142,7 +137,11 @@ export default function PublicationCategoryPage({ category }) {
                         {item.indexing_duration ? <p><span className="font-semibold text-[#171717]">Indexing duration:</span> {item.indexing_duration}</p> : null}
                       </>
                     )}
-                    <p><span className="font-semibold text-[#171717]">From:</span> {formatFee(item.from_price, settings.currency_symbol || '?')}</p>
+                    {category.isBookChapter ? (
+                      <p><span className="font-semibold text-[#171717]">Payment:</span> After Acceptance</p>
+                    ) : (
+                      <p><span className="font-semibold text-[#171717]">From:</span> {formatFee(item.from_price, settings.currency_symbol || '?')}</p>
+                    )}
                   </div>
 
                   <div className="mt-6 flex flex-wrap gap-2">

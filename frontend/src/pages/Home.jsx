@@ -3,21 +3,23 @@ import { ArrowRight, Award, BookMarked, BookOpen, Clock, FileText, Mail, MapPin,
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import { useSettings } from '../context/SettingsContext';
 import { telLink, whatsappLink } from '../lib/format';
+import { CONTACT_PHONES } from '../lib/constants';
 
 const CATEGORIES = [
-  { title: 'Journal Publication', to: '/journal-publication', icon: FileText, description: 'Journal publication opportunities with clear position-wise details.' },
-  { title: 'Book ISBN Publication', to: '/book-isbn-publication', icon: BookMarked, description: 'Book ISBN publication opportunities with transparent availability.' },
-  { title: 'Conference Publication', to: '/conference-publication', icon: Presentation, description: 'Conference publication support with structured author positions.' },
-  { title: 'Patent', to: '/patent', icon: Award, description: 'Patent publication opportunities with guided support.' },
-  { title: 'Book Chapter (Scopus Index)', to: '/book-chapter', icon: BookOpen, description: 'Scopus indexed book chapter positions with clear pricing and status.' },
+  { title: 'Journal Author Position Publication', to: '/journal-publication', icon: FileText, description: 'Journal publication opportunities with clear position-wise details.' },
+  { title: 'Book Author Position (ISBN Publication)', to: '/book-isbn-publication', icon: BookMarked, description: 'Book ISBN publication opportunities with transparent availability.' },
+  { title: 'Conference Author Position Publication', to: '/conference-publication', icon: Presentation, description: 'Conference publication support with structured author positions.' },
+  { title: 'Patent Author Position Publication', to: '/patent', icon: Award, description: 'Patent publication opportunities with guided support.' },
+  { title: 'Book Chapter Publication (Scopus Index)', to: '/book-chapter', icon: BookOpen, description: 'Book chapter positions with clear pricing and status.' },
 ];
 
 export default function Home() {
   useDocumentTitle('Author Position | Research Publication Services');
   const { settings } = useSettings();
+  const phones = CONTACT_PHONES && CONTACT_PHONES.length ? CONTACT_PHONES : [settings.mobile].filter(Boolean);
 
   const contactItems = [
-    { icon: Phone, label: 'Mobile number', value: settings.mobile, href: telLink(settings.mobile) },
+    { icon: Phone, label: 'Mobile number', values: phones, type: 'phones' },
     { icon: Mail, label: 'Email address', value: settings.email, href: `mailto:${settings.email}` },
     { icon: MapPin, label: 'Office address', value: settings.address, href: null },
     { icon: Clock, label: 'Working hours', value: settings.office_hours, href: null },
@@ -30,7 +32,7 @@ export default function Home() {
           <div className="grid items-center gap-10 lg:min-h-[560px] lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
             <div className="mx-auto max-w-3xl pt-8 text-center sm:pt-10 lg:mx-0 lg:pt-14 lg:text-left">
               <h1 className="font-display text-[40px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#111111] sm:text-[52px] lg:text-[60px]">
-                Secure your <span className="text-[#F47721]">author position</span> in credible research publications.
+                Book your <span className="text-[#F47721]">author position</span> in credible research publications.
               </h1>
             </div>
 
@@ -48,8 +50,16 @@ export default function Home() {
                       </span>
                       <div className="min-w-0">
                         <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#666666]">{item.label}</p>
-                        {item.href ? (
-                          <a href={item.href} className="mt-1 block text-[15px] font-medium leading-relaxed text-[#171717] hover:text-[#DF6417]">
+                        {item.type === 'phones' ? (
+                          <div className="mt-1 flex flex-col gap-1">
+                            {item.values.map((phone) => (
+                              <a key={phone} href={telLink(phone)} className="block text-[15px] font-medium leading-relaxed text-[#171717] hover:text-[#DF6417]">
+                                {phone}
+                              </a>
+                            ))}
+                          </div>
+                        ) : item.href ? (
+                          <a href={item.href} className="mt-1 block break-all text-[15px] font-medium leading-relaxed text-[#171717] hover:text-[#DF6417]">
                             {item.value}
                           </a>
                         ) : (
@@ -96,7 +106,7 @@ export default function Home() {
                   <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FFF0E5] text-[#F47721] ring-1 ring-[#F47721]/10 transition group-hover:bg-[#F47721] group-hover:text-white">
                     <Icon size={24} />
                   </span>
-                  <h3 className="mt-6 font-display text-[24px] font-semibold leading-snug text-[#171717]">
+                  <h3 className="mt-6 font-display text-[22px] font-semibold leading-snug text-[#171717] sm:text-[24px]">
                     {category.title}
                   </h3>
                   <p className="mt-3 text-[14px] leading-relaxed text-[#444444]">{category.description}</p>

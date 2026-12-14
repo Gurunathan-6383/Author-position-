@@ -17,8 +17,8 @@ export default function ListingDetail({ type, categoryConfig }) {
   const isChapter = type === 'book_chapter';
 
   const config = categoryConfig || {
-    label: isChapter ? 'Book Chapter (Scopus Index)' : 'Publication',
-    plural: isChapter ? 'Book Chapters' : 'Publications',
+    label: isChapter ? 'Book Chapter Publication (Scopus Index)' : 'Publication',
+    plural: isChapter ? 'Book Chapter Publications' : 'Publications',
     publicListPath: isChapter ? '/book-chapter' : '/',
     publicApi: isChapter ? '/public/book-chapters' : '/public/research-papers',
   };
@@ -60,6 +60,7 @@ export default function ListingDetail({ type, categoryConfig }) {
     );
   }
 
+  const chapterIndexing = (listing.indexing && listing.indexing !== 'Scopus') ? listing.indexing : 'Elsevier Database – Scopus Index';
   const details = isChapter
     ? [
         ['Book Name', listing.book_name || '-'],
@@ -67,7 +68,7 @@ export default function ListingDetail({ type, categoryConfig }) {
         ['Acceptance Duration', listing.acceptance_duration || '-'],
         ['Publication Duration', listing.publication_duration || '-'],
         ['Indexing Duration', listing.indexing_duration || '-'],
-        ['Indexing', listing.indexing || '-'],
+        ['Indexing', chapterIndexing],
       ]
     : [
         ['Category', config.label],
@@ -87,7 +88,7 @@ export default function ListingDetail({ type, categoryConfig }) {
         description={isChapter ? (listing.book_name || '') : (listing.publisher_name || listing.book_name || listing.target_journal || '')}
       >
         <div className="mt-5 flex flex-wrap items-center gap-2">
-          <span className="badge border border-[#E5E0D8] bg-white text-[#171717] shadow-sm"><BadgeCheck size={12} className="text-[#F47721]" /> {isChapter ? (listing.indexing || 'Scopus') : (listing.publication_level || config.label)}</span>
+          <span className="badge border border-[#E5E0D8] bg-white text-[#171717] shadow-sm"><BadgeCheck size={12} className="text-[#F47721]" /> {isChapter ? chapterIndexing : (listing.publication_level || config.label)}</span>
           <span className="badge border border-[#E5E0D8] bg-white text-[#171717] shadow-sm"><ShieldCheck size={12} className="text-[#F47721]" /> {listing.payment_terms || 'After Acceptance'}</span>
           {listing.chapter_link || listing.journal_link ? (
             <a href={listing.chapter_link || listing.journal_link} target="_blank" rel="noreferrer" className="badge border border-[#E5E0D8] bg-white text-[#171717] shadow-sm hover:bg-[#FFF0E5]">
@@ -113,12 +114,7 @@ export default function ListingDetail({ type, categoryConfig }) {
                 <span className="hidden rounded-lg bg-[#FFF0E5] p-2 text-[#F47721] sm:block">{isChapter ? <BookOpen size={18} /> : <FileText size={18} />}</span>
               </div>
 
-              {isChapter ? (
-                <div className="mt-5 rounded-xl border border-[#EFE7DA] bg-[#FBF8F3] px-4 py-3">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#666666]">BOOK PUBLISHER</p>
-                  <p className="mt-1 break-words text-[16px] font-semibold leading-snug text-[#171717]">{listing.publisher_name || '-'}</p>
-                </div>
-              ) : null}
+              {null}
 
               {listing.description ? <p className="mt-4 text-[14px] leading-relaxed text-[#444444]">{listing.description}</p> : null}
 
@@ -210,7 +206,12 @@ export default function ListingDetail({ type, categoryConfig }) {
                     <p className="font-display text-[30px] font-semibold leading-none text-[#111111]">{availablePositions.length}</p>
                     <p className="mt-1 text-[12px] text-[#444444]">positions currently open</p>
                   </div>
-                  {fromPrice !== null ? (
+                  {isChapter ? (
+                    <div className="text-right">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#666666]">Payment</p>
+                      <p className="text-lg font-semibold text-[#111111]">After Acceptance</p>
+                    </div>
+                  ) : fromPrice !== null ? (
                     <div className="text-right">
                       <p className="text-[10px] font-bold uppercase tracking-wider text-[#666666]">From</p>
                       <p className="text-lg font-semibold text-[#111111]">{formatMoney(fromPrice, settings.currency_symbol)}</p>

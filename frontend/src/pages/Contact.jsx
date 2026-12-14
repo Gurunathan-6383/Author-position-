@@ -20,7 +20,8 @@ import { useToast } from '../context/ToastContext';
 import PageHero from '../components/public/PageHero';
 import { Input, Textarea } from '../components/ui/Field';
 import { Spinner } from '../components/ui/Spinner';
-import { whatsappLink } from '../lib/format';
+import { telLink, whatsappLink } from '../lib/format';
+import { CONTACT_PHONES, PRIMARY_PHONE } from '../lib/constants';
 
 const EMPTY_FORM = { name: '', email: '', phone: '', subject: '', message: '' };
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -35,6 +36,8 @@ export default function Contact() {
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+
+  const phones = CONTACT_PHONES && CONTACT_PHONES.length ? CONTACT_PHONES : [settings.mobile].filter(Boolean);
 
   const mapSrc =
     settings.google_maps_embed_url?.trim() ||
@@ -136,9 +139,13 @@ export default function Contact() {
                   </span>
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-wider text-muted">Mobile</p>
-                    <a href={`tel:${settings.mobile}`} className="mt-0.5 block text-[13px] font-medium text-ink hover:text-[#F47721]">
-                      {settings.mobile}
-                    </a>
+                    <div className="mt-0.5 flex flex-col gap-1">
+                      {phones.map((phone) => (
+                        <a key={phone} href={telLink(phone)} className="block text-[13px] font-medium text-ink hover:text-[#F47721]">
+                          {phone}
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 </li>
                 <li className="flex gap-3">
@@ -153,7 +160,7 @@ export default function Contact() {
                       rel="noreferrer"
                       className="mt-0.5 block text-[13px] font-medium text-ink hover:text-[#F47721]"
                     >
-                      {settings.mobile} Â· chat now
+                      {PRIMARY_PHONE} - chat now
                     </a>
                   </div>
                 </li>
@@ -203,7 +210,7 @@ export default function Contact() {
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2">
-              <Link to="/book-chapters" className="card group flex items-center gap-3 p-4 transition hover:border-[#F47721]/30">
+              <Link to="/book-chapter" className="card group flex items-center gap-3 p-4 transition hover:border-[#F47721]/30">
                 <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FFF0E5] text-[#F47721]">
                   <BookOpen size={16} />
                 </span>
@@ -212,13 +219,13 @@ export default function Contact() {
                   <span className="text-[10.5px] text-muted">Live position availability</span>
                 </span>
               </Link>
-              <Link to="/research-papers" className="card group flex items-center gap-3 p-4 transition hover:border-[#F47721]/30">
+              <Link to="/journal-publication" className="card group flex items-center gap-3 p-4 transition hover:border-[#F47721]/30">
                 <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FFF0E5] text-[#F47721]">
                   <FileText size={16} />
                 </span>
                 <span>
-                  <span className="block text-[12px] font-semibold text-navy-900">Research titles</span>
-                  <span className="text-[10.5px] text-muted">SCI Â· SCIE Â· Scopus Â· EI</span>
+                  <span className="block text-[12px] font-semibold text-navy-900">Journal publications</span>
+                  <span className="text-[10.5px] text-muted">Position-wise availability</span>
                 </span>
               </Link>
             </div>
@@ -329,7 +336,7 @@ export default function Contact() {
                     </p>
                     <button type="submit" className="btn btn-primary shrink-0" disabled={submitting}>
                       {submitting ? <Spinner size={16} /> : <Send size={15} />}
-                      {submitting ? 'Sendingâ€¦' : 'Send message'}
+                      {submitting ? 'Sending...' : 'Send message'}
                     </button>
                   </div>
                 </form>
@@ -343,7 +350,7 @@ export default function Contact() {
             <h2 className="font-display text-lg font-semibold text-navy-900">Prefer a direct conversation?</h2>
             <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-muted">
               Message us on WhatsApp with the publication title you are considering. We will confirm the live position
-              availability and share the publisherâ€™s current details.
+              availability and share the publisher's current details.
             </p>
           </div>
           <a
@@ -359,4 +366,3 @@ export default function Contact() {
     </div>
   );
 }
-

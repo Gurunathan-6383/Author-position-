@@ -1,11 +1,13 @@
 ﻿import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import Logo from '../ui/Logo';
 import { useSettings } from '../../context/SettingsContext';
-import { whatsappLink } from '../../lib/format';
+import { CONTACT_PHONES } from '../../lib/constants';
+import { telLink, whatsappLink } from '../../lib/format';
 
 export default function Footer() {
   const { settings } = useSettings();
   const year = new Date().getFullYear();
+  const phones = CONTACT_PHONES && CONTACT_PHONES.length ? CONTACT_PHONES : [settings.mobile].filter(Boolean);
 
   return (
     <footer className="border-t border-[#E5E0D8] bg-[#F7F5F1] text-[#171717]">
@@ -25,16 +27,20 @@ export default function Footer() {
               <MapPin size={16} className="mt-0.5 shrink-0 text-[#F47721]" />
               <span>{settings.address}</span>
             </li>
-            <li>
-              <a href={`tel:${settings.mobile}`} className="flex items-center gap-3 text-[#171717] hover:text-[#DF6417]">
-                <Phone size={16} className="shrink-0 text-[#F47721]" />
-                <span>{settings.mobile}</span>
-              </a>
+            <li className="flex gap-3">
+              <Phone size={16} className="mt-0.5 shrink-0 text-[#F47721]" />
+              <div className="flex flex-col gap-1">
+                {phones.map((phone) => (
+                  <a key={phone} href={telLink(phone)} className="text-[#171717] hover:text-[#DF6417]">
+                    {phone}
+                  </a>
+                ))}
+              </div>
             </li>
             <li>
               <a href={`mailto:${settings.email}`} className="flex items-center gap-3 text-[#171717] hover:text-[#DF6417]">
                 <Mail size={16} className="shrink-0 text-[#F47721]" />
-                <span>{settings.email}</span>
+                <span className="break-all">{settings.email}</span>
               </a>
             </li>
             <li className="flex gap-3">

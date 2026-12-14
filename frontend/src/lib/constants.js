@@ -2,8 +2,8 @@ export const CATEGORIES = {
   journal_publication: {
     key: 'journal_publication',
     slug: 'journal-publication',
-    label: 'Journal Publication',
-    navLabel: 'Journal Publication',
+    label: 'Journal Author Position Publication',
+    navLabel: 'Journal Author Position Publication',
     description: 'Explore journal publication opportunities with position-wise availability and transparent details.',
     publicationType: 'research_paper',
     adminApi: '/admin/publications',
@@ -13,8 +13,8 @@ export const CATEGORIES = {
   book_isbn_publication: {
     key: 'book_isbn_publication',
     slug: 'book-isbn-publication',
-    label: 'Book ISBN Publication',
-    navLabel: 'Book ISBN Publication',
+    label: 'Book Author Position (ISBN Publication)',
+    navLabel: 'Book Author Position (ISBN Publication)',
     description: 'Book ISBN publication opportunities with clear position availability and pricing.',
     publicationType: 'research_paper',
     adminApi: '/admin/publications',
@@ -24,8 +24,8 @@ export const CATEGORIES = {
   conference_publication: {
     key: 'conference_publication',
     slug: 'conference-publication',
-    label: 'Conference Publication',
-    navLabel: 'Conference Publication',
+    label: 'Conference Author Position Publication',
+    navLabel: 'Conference Author Position Publication',
     description: 'Conference publication opportunities with transparent position-wise details.',
     publicationType: 'research_paper',
     adminApi: '/admin/publications',
@@ -35,9 +35,9 @@ export const CATEGORIES = {
   patent: {
     key: 'patent',
     slug: 'patent',
-    label: 'Patent',
-    navLabel: 'Patent',
-    description: 'Patent publication opportunities with available author positions and clear process details.',
+    label: 'Patent Author Position Publication',
+    navLabel: 'Patent Author Position Publication',
+    description: 'Patent publication opportunities with guided support and position availability.',
     publicationType: 'research_paper',
     adminApi: '/admin/publications',
     publicApi: '/public/publications/patent',
@@ -46,13 +46,14 @@ export const CATEGORIES = {
   book_chapter_scopus: {
     key: 'book_chapter_scopus',
     slug: 'book-chapter',
-    label: 'Book Chapter (Scopus Index)',
-    navLabel: 'Book Chapter (Scopus Index)',
-    description: 'Scopus indexed book chapter opportunities with position-wise availability and pricing.',
+    label: 'Book Chapter Publication (Scopus Index)',
+    navLabel: 'Book Chapter Publication (Scopus Index)',
+    description: 'Book chapter opportunities with position-wise availability and clear pricing.',
     publicationType: 'book_chapter',
     adminApi: '/admin/book-chapters',
     publicApi: '/public/book-chapters',
     publicDetailBase: '/book-chapter',
+    isBookChapter: true,
   },
 };
 
@@ -64,20 +65,17 @@ export const CATEGORY_ORDER = [
   'book_chapter_scopus',
 ];
 
+export const CATEGORY_LIST = CATEGORY_ORDER.map((key) => CATEGORIES[key]);
+
 export const NAV_ITEMS = [
   { label: 'Home', to: '/' },
-  { label: 'Journal Publication', to: '/journal-publication' },
-  { label: 'Book ISBN Publication', to: '/book-isbn-publication' },
-  { label: 'Conference Publication', to: '/conference-publication' },
-  { label: 'Patent', to: '/patent' },
-  { label: 'Book Chapter (Scopus Index)', to: '/book-chapter' },
-  { label: 'Contact Us', to: '/contact' },
+  ...CATEGORY_LIST.map((c) => ({ label: c.navLabel, to: `/${c.slug}` })),
 ];
 
 export const PUBLICATION_TYPES = {
   book_chapter: {
     key: 'book_chapter',
-    label: 'Book Chapter (Scopus Index)',
+    label: 'Book Chapter Publication (Scopus Index)',
     plural: 'Book Chapters',
     publicListPath: '/book-chapter',
     publicApi: '/public/book-chapters',
@@ -108,3 +106,8 @@ export const STATUS_META = {
 
 export const DESIGNATIONS = ['Research Scholar', 'Student', 'Professor', 'Other'];
 export const POSITION_LABELS = ['1st Author', '2nd Author', '3rd Author', '4th Author', '5th Author', '6th Author'];
+
+export const CONTACT_PHONES = ['+91 96298 68306', '+91 95005 80005', '+91 95977 97821'];
+export const PRIMARY_PHONE = '+91 96298 68306';
+export const WHATSAPP_NUMBER = '919629868306';
+export const OFFICIAL_EMAIL = 'director@s3przreserach.com';
