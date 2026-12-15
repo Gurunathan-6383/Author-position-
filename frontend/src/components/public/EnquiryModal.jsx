@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   BadgeCheck,
   Check,
@@ -201,7 +201,7 @@ export default function EnquiryModal({
             </button>
             <button type="submit" form="enquiry-form" className="btn btn-primary" disabled={submitting}>
               {submitting ? <Spinner size={16} /> : <ShieldCheck size={16} />}
-              {submitting ? 'Submitting enquiryâ€¦' : 'Submit enquiry'}
+              {submitting ? 'Submitting enquiry...' : 'Submit enquiry'}
             </button>
           </>
         )
@@ -437,7 +437,7 @@ export default function EnquiryModal({
               <p className="text-[11px] font-bold uppercase tracking-wider text-muted">Enquiry summary</p>
               {selectedPosition ? (
                 <p className="text-sm font-bold text-navy-900">
-                  {selectedPosition.position_label} Â· {formatFee(selectedPosition.price, settings.currency_symbol)}
+                  {selectedPosition.position_label} : {formatFee(selectedPosition.price, settings.currency_symbol)}
                 </p>
               ) : null}
             </div>

@@ -94,7 +94,7 @@ export default function BookChapters() {
           <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2.5 py-1 text-muted shadow-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-[#CFC7BC]" /> Filled
           </span>
-          <span className="ml-1 text-muted">Payment after acceptance Â· per-position pricing</span>
+          <span className="ml-1 text-muted">Payment after acceptance · per-position pricing</span>
         </div>
       </PageHero>
 
@@ -107,7 +107,7 @@ export default function BookChapters() {
                 type="search"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search by chapter title or book nameâ€¦"
+                placeholder="Search by chapter title or book name..."
                 className="input pl-10"
                 aria-label="Search book chapters"
               />
@@ -152,7 +152,7 @@ export default function BookChapters() {
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs text-muted">
             <span>
               {loading ? (
-                <span className="inline-flex items-center gap-2"><Spinner size={13} /> Loading catalogueâ€¦</span>
+                <span className="inline-flex items-center gap-2"><Spinner size={13} /> Loading catalogue...</span>
               ) : (
                 <>
                   <strong className="font-semibold text-ink">{meta.total}</strong> book chapter
@@ -217,7 +217,7 @@ export default function BookChapters() {
             <h2 className="font-display text-lg font-semibold text-navy-900">Looking for a specific research area?</h2>
             <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-muted">
               Tell us your discipline and preferred indexing. We can share relevant upcoming chapters and the latest
-              position availability, with the publisherâ€™s current timelines.
+              position availability, with the publisher's current timelines.
             </p>
           </div>
           <Link to="/contact" className="btn btn-primary btn-sm shrink-0">

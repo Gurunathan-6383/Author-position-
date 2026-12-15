@@ -92,7 +92,7 @@ export default function ResearchPapers() {
               {item}
             </span>
           ))}
-          <span className="ml-1 text-muted">1st â€“ 6th author positions Â· payment after acceptance</span>
+          <span className="ml-1 text-muted">1st-6th author positions · payment after acceptance</span>
         </div>
       </PageHero>
 
@@ -105,7 +105,7 @@ export default function ResearchPapers() {
                 type="search"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search by paper title or target journalâ€¦"
+                placeholder="Search by paper title or journal..."
                 className="input pl-10"
                 aria-label="Search research paper titles"
               />
@@ -157,7 +157,7 @@ export default function ResearchPapers() {
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs text-muted">
             <span>
               {loading ? (
-                <span className="inline-flex items-center gap-2"><Spinner size={13} /> Loading catalogueâ€¦</span>
+                <span className="inline-flex items-center gap-2"><Spinner size={13} /> Loading catalogue...</span>
               ) : (
                 <>
                   <strong className="font-semibold text-ink">{meta.total}</strong> research title
@@ -221,7 +221,7 @@ export default function ResearchPapers() {
           <div>
             <h2 className="font-display text-lg font-semibold text-navy-900">Need help interpreting publication levels?</h2>
             <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-muted">
-              SCI, SCIE, Scopus and EI each follow different indexing routes. Ask us for the journalâ€™s current
+              SCI, SCIE, Scopus and EI each follow different indexing routes. Ask us for the journal's current
               publisher page and verification links before you commit to a position.
             </p>
           </div>
