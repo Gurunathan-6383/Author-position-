@@ -28,33 +28,33 @@ export default function Home() {
   return (
     <div className="bg-[#F7F5F1]">
       <section className="border-b border-[#E5E0D8] bg-white">
-        <div className="container-x py-16 sm:py-20 lg:py-24">
-          <div className="grid items-center gap-10 lg:min-h-[560px] lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
-            <div className="mx-auto max-w-3xl pt-8 text-center sm:pt-10 lg:mx-0 lg:pt-14">
-              <div className="mb-8 flex justify-center">
+        <div className="container-x py-8 sm:py-10 lg:py-6 xl:py-8">
+          <div className="grid items-center gap-8 lg:min-h-[calc(100vh-150px)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 xl:gap-12">
+            <div className="mx-auto max-w-3xl pt-2 text-center sm:pt-4 lg:mx-0 lg:pt-0">
+              <div className="mb-5 flex justify-center lg:mb-6">
                 <img
                   src="/authorposition-logo.svg"
                   alt="S3 PRZ Research and Publications"
-                  className="block h-auto w-[min(430px,90vw)] object-contain"
+                  className="block h-auto w-[min(400px,86vw)] object-contain sm:w-[420px] lg:w-[min(430px,34vw)] xl:w-[430px]"
                   loading="eager"
                   decoding="async"
                 />
               </div>
-              <h1 className="font-display text-[40px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#111111] sm:text-[52px] lg:text-[60px]">
+              <h1 className="font-display text-[38px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#111111] sm:text-[48px] lg:text-[52px] xl:text-[58px]">
                 Book your <span className="text-[#F47721]">author position</span> in credible research publications.
               </h1>
             </div>
 
             <div className="flex w-full items-center justify-center lg:h-full">
-              <div className="w-full max-w-[540px] rounded-2xl border border-[#E5E0D8] bg-[#FFFFFF] p-6 shadow-card sm:p-7">
+              <div className="w-full max-w-[540px] rounded-2xl border border-[#E5E0D8] bg-[#FFFFFF] p-5 shadow-card sm:p-6 lg:p-5 xl:p-6">
               <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#444444]">Contact information</p>
-              <h2 className="mt-2 font-display text-[28px] font-semibold tracking-[-0.01em] text-[#111111]">Get in touch</h2>
-              <div className="mt-6 space-y-4">
+              <h2 className="mt-1.5 font-display text-[26px] font-semibold tracking-[-0.01em] text-[#111111] xl:text-[28px]">Get in touch</h2>
+              <div className="mt-4 space-y-3 xl:mt-5 xl:space-y-4">
                 {contactItems.map((item) => {
                   const Icon = item.icon;
                   return (
-                    <div key={item.label} className="flex gap-4 border-b border-[#EFEAE3] pb-4 last:border-b-0 last:pb-0">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF0E5] text-[#F47721] ring-1 ring-[#F47721]/10">
+                    <div key={item.label} className="flex gap-3.5 border-b border-[#EFEAE3] pb-3 last:border-b-0 last:pb-0 xl:gap-4 xl:pb-4">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF0E5] text-[#F47721] ring-1 ring-[#F47721]/10 xl:h-11 xl:w-11">
                         <Icon size={18} />
                       </span>
                       <div className="min-w-0">
@@ -83,7 +83,7 @@ export default function Home() {
                 href={whatsappLink(settings.whatsapp, settings.whatsapp_message)}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#F47721] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#DF6417]"
+                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#F47721] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#DF6417] xl:mt-5"
               >
                 <MessageCircle size={18} />
                 WhatsApp contact
