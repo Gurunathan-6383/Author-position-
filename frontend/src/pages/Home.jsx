@@ -30,7 +30,16 @@ export default function Home() {
       <section className="border-b border-[#E5E0D8] bg-white">
         <div className="container-x py-16 sm:py-20 lg:py-24">
           <div className="grid items-center gap-10 lg:min-h-[560px] lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
-            <div className="mx-auto max-w-3xl pt-8 text-center sm:pt-10 lg:mx-0 lg:pt-14 lg:text-left">
+            <div className="mx-auto max-w-3xl pt-8 text-center sm:pt-10 lg:mx-0 lg:pt-14">
+              <div className="mb-8 flex justify-center">
+                <img
+                  src="/authorposition-logo.svg"
+                  alt="S3 PRZ Research and Publications"
+                  className="block h-auto w-[min(430px,90vw)] object-contain"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
               <h1 className="font-display text-[40px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#111111] sm:text-[52px] lg:text-[60px]">
                 Book your <span className="text-[#F47721]">author position</span> in credible research publications.
               </h1>

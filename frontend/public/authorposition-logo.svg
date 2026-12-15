@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="S3 PRZ Research and Publications">
+  <defs>
+    <style>
+      .brand-dark { fill: #1F1F1F; }
+      .brand-orange { fill: #F47721; }
+      .brand-muted { fill: #5A5A5A; }
+      .wordmark { font-family: Georgia, 'Times New Roman', Times, serif; font-weight: 700; }
+      .tagline { font-family: Arial, Helvetica, 'Segoe UI', sans-serif; font-weight: 700; letter-spacing: 12px; }
+    </style>
+  </defs>
+
+  <!-- Logo card -->
+  <rect x="24" y="24" width="1152" height="372" rx="18" fill="#FFFFFF" stroke="#D9D4CC" stroke-width="3"/>
+
+  <!-- Subtle top accent -->
+  <rect x="520" y="52" width="160" height="6" rx="3" fill="#F47721" opacity="0.9"/>
+
+  <!-- Brand mark -->
+  <g text-anchor="middle">
+    <text x="600" y="188" class="wordmark" font-size="168">
+      <tspan class="brand-dark">S</tspan><tspan class="brand-orange">3</tspan><tspan class="brand-dark" dx="18">PRZ</tspan>
+    </text>
+
+    <!-- Divider line -->
+    <line x1="260" y1="235" x2="940" y2="235" stroke="#E7E1D8" stroke-width="2"/>
+    <circle cx="600" cy="235" r="5" fill="#F47721"/>
+
+    <!-- Tagline (full text, centered) -->
+    <text x="600" y="315" class="tagline brand-muted" font-size="42">RESEARCH AND PUBLICATIONS</text>
+  </g>
+</svg>

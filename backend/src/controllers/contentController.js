@@ -9,7 +9,6 @@ const {
   publicListingShape,
   publicPaperShape,
 } = require('../utils/content');
-
 function normalizeAuthors(authors) {
   if (!Array.isArray(authors)) return [];
   return authors
@@ -20,7 +19,6 @@ function normalizeAuthors(authors) {
     }))
     .filter((a) => a.name);
 }
-
 function normalizePositions(positions) {
   return (Array.isArray(positions) ? positions : []).map((p, index) => ({
     position_number: Number.isInteger(p.position_number) && p.position_number > 0 ? p.position_number : index + 1,
@@ -29,11 +27,9 @@ function normalizePositions(positions) {
     status: p.status === 'booked' ? 'booked' : 'available',
   }));
 }
-
 function createBookChapterController() {
   const config = contentConfig('book_chapter');
   const shape = publicListingShape;
-
   async function loadOne(id) {
     const [rows] = await pool.query(
       `SELECT t.*,
@@ -49,7 +45,6 @@ function createBookChapterController() {
     listing.active_enquiries = Number(rows[0].active_enquiries);
     return listing;
   }
-
   const list = asyncHandler(async (req, res) => {
     const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
     const limit = Math.min(100, Math.max(1, Number.parseInt(req.query.limit, 10) || 20));
@@ -57,7 +52,6 @@ function createBookChapterController() {
     const search = String(req.query.search || '').trim();
     const published = String(req.query.published || 'all');
     const includeArchived = String(req.query.include_archived || '') === '1';
-
     const where = [];
     const params = [];
     if (!includeArchived) where.push('(t.is_archived = 0 OR t.is_archived IS NULL)');
@@ -68,7 +62,6 @@ function createBookChapterController() {
     if (published === 'published') where.push('t.is_published = 1');
     if (published === 'draft') where.push('t.is_published = 0');
     const whereSql = where.length ? `WHERE ${where.join(' AND ')}` : '';
-
     const [[countRow]] = await pool.query(`SELECT COUNT(*) AS total FROM ${config.listingTable} t ${whereSql}`, params);
     const [rows] = await pool.query(
       `SELECT t.*,
@@ -86,7 +79,6 @@ function createBookChapterController() {
     }));
     res.json({ data, meta: { total: Number(countRow.total), page, limit, pages: Math.max(1, Math.ceil(Number(countRow.total) / limit)) } });
   });
-
   const getOne = asyncHandler(async (req, res) => {
     const id = Number.parseInt(req.params.id, 10);
     if (!Number.isInteger(id) || id < 1) throw ApiError.badRequest('Invalid id');
@@ -94,7 +86,6 @@ function createBookChapterController() {
     if (!listing) throw ApiError.notFound('Record not found');
     res.json({ data: listing });
   });
-
   const create = asyncHandler(async (req, res) => {
     const body = req.body;
     const authors = normalizeAuthors(body.authors);
@@ -143,20 +134,17 @@ function createBookChapterController() {
     }
     res.status(201).json({ data: await loadOne(newId), message: 'Book chapter created successfully' });
   });
-
   const update = asyncHandler(async (req, res) => {
     const id = Number.parseInt(req.params.id, 10);
     if (!Number.isInteger(id) || id < 1) throw ApiError.badRequest('Invalid id');
     const body = req.body;
     const authors = normalizeAuthors(body.authors);
     const positions = normalizePositions(body.positions);
-
     const connection = await pool.getConnection();
     try {
       await connection.beginTransaction();
       const [existing] = await connection.query(`SELECT id FROM book_chapters WHERE id = ? LIMIT 1 FOR UPDATE`, [id]);
       if (!existing.length) throw ApiError.notFound('Record not found');
-
       await connection.query(
         `UPDATE book_chapters
          SET publisher_name=?, title=?, book_name=?, chapter_link=?, indexing=?, quartile=?,
@@ -180,14 +168,12 @@ function createBookChapterController() {
           id,
         ]
       );
-
       const [existingPositions] = await connection.query(
         `SELECT * FROM book_chapter_positions WHERE book_chapter_id = ? ORDER BY position_number FOR UPDATE`,
         [id]
       );
       const byNumber = new Map(existingPositions.map((p) => [p.position_number, p]));
       const submitted = new Set();
-
       for (const position of positions) {
         submitted.add(position.position_number);
         const current = byNumber.get(position.position_number);
@@ -205,15 +191,12 @@ function createBookChapterController() {
           );
         }
       }
-
       for (const current of existingPositions) {
         if (submitted.has(current.position_number)) continue;
         if (current.reserved_enquiry_id === null && current.status !== 'pending') {
           await connection.query('DELETE FROM book_chapter_positions WHERE id = ?', [current.id]);
         }
-        // if locked, keep it (do not delete) to preserve booking history
       }
-
       await connection.commit();
     } catch (error) {
       await connection.rollback();
@@ -223,7 +206,6 @@ function createBookChapterController() {
     }
     res.json({ data: await loadOne(id), message: 'Book chapter updated successfully' });
   });
-
   const remove = asyncHandler(async (req, res) => {
     const id = Number.parseInt(req.params.id, 10);
     if (!Number.isInteger(id) || id < 1) throw ApiError.badRequest('Invalid id');
@@ -232,7 +214,6 @@ function createBookChapterController() {
       [id]
     );
     if (Number(active.total) > 0) throw ApiError.conflict('This record has active enquiries. Resolve them before removing it.');
-    // if has any history, archive instead of hard delete
     const [[history]] = await pool.query(`SELECT COUNT(*) AS total FROM client_enquiries WHERE book_chapter_id = ?`, [id]);
     if (Number(history.total) > 0) {
       await pool.query(`UPDATE book_chapters SET is_published=0, is_archived=1 WHERE id=?`, [id]);
@@ -242,7 +223,6 @@ function createBookChapterController() {
     if (result.affectedRows === 0) throw ApiError.notFound('Record not found');
     res.json({ message: 'Record deleted successfully' });
   });
-
   const updatePositionStatus = asyncHandler(async (req, res) => {
     const listingId = Number.parseInt(req.params.id, 10);
     const positionId = Number.parseInt(req.params.positionId, 10);
@@ -269,14 +249,11 @@ function createBookChapterController() {
       connection.release();
     }
   });
-
   return { list, getOne, create, update, remove, updatePositionStatus };
 }
-
 function createCategoryPublicationController(defaultCategory) {
   const config = contentConfig('research_paper');
   const shape = publicPaperShape;
-
   async function loadOne(id, category) {
     const params = [id];
     let where = 't.id = ?';
@@ -295,7 +272,6 @@ function createCategoryPublicationController(defaultCategory) {
     listing.active_enquiries = Number(rows[0].active_enquiries);
     return listing;
   }
-
   const list = asyncHandler(async (req, res) => {
     const category = String(req.query.category || defaultCategory || '').trim();
     const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
@@ -304,7 +280,6 @@ function createCategoryPublicationController(defaultCategory) {
     const search = String(req.query.search || '').trim();
     const published = String(req.query.published || 'all');
     const includeArchived = String(req.query.include_archived || '') === '1';
-
     const where = [];
     const params = [];
     if (category) { where.push('t.category = ?'); params.push(category); }
@@ -316,7 +291,6 @@ function createCategoryPublicationController(defaultCategory) {
     if (published === 'published') where.push('t.is_published = 1');
     if (published === 'draft') where.push('t.is_published = 0');
     const whereSql = where.length ? `WHERE ${where.join(' AND ')}` : '';
-
     const [[countRow]] = await pool.query(`SELECT COUNT(*) AS total FROM ${config.listingTable} t ${whereSql}`, params);
     const [rows] = await pool.query(
       `SELECT t.*,
@@ -334,7 +308,6 @@ function createCategoryPublicationController(defaultCategory) {
     }));
     res.json({ data, meta: { total: Number(countRow.total), page, limit, pages: Math.max(1, Math.ceil(Number(countRow.total) / limit)) } });
   });
-
   const getOne = asyncHandler(async (req, res) => {
     const id = Number.parseInt(req.params.id, 10);
     if (!Number.isInteger(id) || id < 1) throw ApiError.badRequest('Invalid id');
@@ -343,14 +316,12 @@ function createCategoryPublicationController(defaultCategory) {
     if (!listing) throw ApiError.notFound('Record not found');
     res.json({ data: listing });
   });
-
   const create = asyncHandler(async (req, res) => {
     const body = req.body;
-    const category = body.category || defaultCategory || 'journal_publication';
+    const category = body.category ||defaultCategory || 'journal_publication';
     const authors = normalizeAuthors(body.authors);
     const positions = normalizePositions(body.positions);
     const meta = { ...(body.meta || {}), indexing_duration: body.indexing_duration || (body.meta || {}).indexing_duration || '' };
-
     const connection = await pool.getConnection();
     let newId;
     try {
@@ -432,7 +403,6 @@ function createCategoryPublicationController(defaultCategory) {
           id,
         ]
       );
-
       const [existingPositions] = await connection.query(
         `SELECT * FROM research_paper_positions WHERE research_paper_id=? ORDER BY position_number FOR UPDATE`,
         [id]
@@ -465,7 +435,6 @@ function createCategoryPublicationController(defaultCategory) {
     }
     res.json({ data: await loadOne(id, category), message: 'Publication updated successfully' });
   });
-
   const remove = asyncHandler(async (req, res) => {
     const id = Number.parseInt(req.params.id, 10);
     if (!Number.isInteger(id) || id < 1) throw ApiError.badRequest('Invalid id');
@@ -480,7 +449,6 @@ function createCategoryPublicationController(defaultCategory) {
     if (result.affectedRows === 0) throw ApiError.notFound('Record not found');
     res.json({ message: 'Record deleted successfully' });
   });
-
   const updatePositionStatus = asyncHandler(async (req, res) => {
     const listingId = Number.parseInt(req.params.id, 10);
     const positionId = Number.parseInt(req.params.positionId, 10);
@@ -504,14 +472,10 @@ function createCategoryPublicationController(defaultCategory) {
       connection.release();
     }
   });
-
   return { list, getOne, create, update, remove, updatePositionStatus };
 }
-
-// Backward-compatible export name used by routes
 function createContentController(type) {
   if (type === 'book_chapter') return createBookChapterController();
   return createCategoryPublicationController();
 }
-
 module.exports = { createContentController, createBookChapterController, createCategoryPublicationController };

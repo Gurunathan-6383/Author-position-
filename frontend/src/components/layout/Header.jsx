@@ -1,7 +1,6 @@
 ﻿import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { Mail, Menu, Phone, X } from 'lucide-react';
-import Logo from '../ui/Logo';
 import { useSettings } from '../../context/SettingsContext';
 import { CONTACT_PHONES, NAV_ITEMS } from '../../lib/constants';
 import { classNames, telLink } from '../../lib/format';
@@ -33,14 +32,10 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Single-row header: logo + navigation */}
+      {/* Single-row header: navigation */}
       <div className="mx-auto flex w-full max-w-[1800px] items-center gap-4 px-4 py-2.5 sm:px-6 xl:px-6 2xl:px-8">
-        <div className="shrink-0 pl-5 sm:pl-6">
-          <Logo className="block" />
-        </div>
-
-        <nav className="hidden min-w-0 flex-1 items-center xl:flex" aria-label="Primary navigation">
-          <div className="flex min-w-0 items-center gap-x-0 2xl:gap-x-1">
+        <nav className="hidden min-w-0 flex-1 items-center pl-8 xl:flex 2xl:pl-14" aria-label="Primary navigation">
+          <div className="flex min-w-0 items-center gap-x-1 xl:gap-x-2 2xl:gap-x-3">
             {NAV_ITEMS.map((item) => (
               <NavLink
                 key={item.to}
