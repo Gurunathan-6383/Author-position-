@@ -365,7 +365,6 @@ function createCategoryPublicationController(defaultCategory) {
     }
     res.status(201).json({ data: await loadOne(newId, category), message: 'Publication created successfully' });
   });
-
   const update = asyncHandler(async (req, res) => {
     const id = Number.parseInt(req.params.id, 10);
     if (!Number.isInteger(id) || id < 1) throw ApiError.badRequest('Invalid id');
@@ -374,7 +373,6 @@ function createCategoryPublicationController(defaultCategory) {
     const authors = normalizeAuthors(body.authors);
     const positions = normalizePositions(body.positions);
     const meta = { ...(body.meta || {}), indexing_duration: body.indexing_duration || (body.meta || {}).indexing_duration || '' };
-
     const connection = await pool.getConnection();
     try {
       await connection.beginTransaction();
