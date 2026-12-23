@@ -1,5 +1,5 @@
 import { Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Award, Bell, BookMarked, BookOpen, CalendarCheck2, ClipboardList, FileText, LayoutDashboard, LogOut, Menu, Presentation, Settings, X } from 'lucide-react';
+import { Award, Bell, BookMarked, BookOpen, ClipboardList, FileText, LayoutDashboard, LogOut, Menu, Presentation, Settings, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import Logo from '../ui/Logo';
 import { useAuth } from '../../context/AuthContext';
@@ -16,7 +16,6 @@ const NAV = [
   { to: '/admin/patent', label: 'Patent', icon: Award },
   { to: '/admin/book-chapters', label: 'Book Chapter (Scopus Index)', icon: BookOpen },
   { to: '/admin/enquiries', label: 'Client Enquiries', icon: ClipboardList, badgeKey: 'enquiries' },
-  { to: '/admin/bookings', label: 'Reservations/Bookings', icon: CalendarCheck2 },
   { to: '/admin/settings', label: 'Website Settings', icon: Settings },
 ];
 

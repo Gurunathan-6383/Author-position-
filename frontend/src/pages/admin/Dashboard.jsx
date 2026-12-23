@@ -70,10 +70,6 @@ export default function AdminDashboard() {
           </h1>
           <p className="mt-2 text-[14px] text-[#444444]">Manage publications, enquiries, and reservations from one place.</p>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Link to="/admin/book-chapters" className="btn btn-primary btn-sm"><Plus size={14} /> Add Book Chapter</Link>
-          <Link to="/admin/enquiries" className="btn btn-outline btn-sm">View Enquiries</Link>
-        </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
