@@ -9,7 +9,7 @@ import PageHero from './PageHero';
 import EnquiryModal from './EnquiryModal';
 import { PositionStatusBadge } from '../ui/StatusBadge';
 import { FullPageLoader } from '../ui/Spinner';
-import { formatFee, formatMoney, whatsappLink } from '../../lib/format';
+import { displayPositionLabel, formatFee, formatMoney, whatsappLink } from '../../lib/format';
 
 export default function ListingDetail({ type, categoryConfig }) {
   const { id } = useParams();
@@ -173,7 +173,7 @@ export default function ListingDetail({ type, categoryConfig }) {
                         const available = position.status === 'available';
                         return (
                           <tr key={position.id} className="border-b border-[#EFEAE3] align-middle">
-                            <td className="py-3 pr-4 font-medium text-[#171717]">{position.position_label}</td>
+                            <td className="py-3 pr-4 font-medium text-[#171717]">{displayPositionLabel(position)}</td>
                             <td className="py-3 pr-4"><PositionStatusBadge status={position.status} /></td>
                             <td className="py-3 pr-4 font-semibold text-[#171717]">{formatFee(position.price, settings.currency_symbol)}</td>
                             <td className="py-3">

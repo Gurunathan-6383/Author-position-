@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import BookCover from '../ui/BookCover';
 import { useSettings } from '../../context/SettingsContext';
-import { formatFee } from '../../lib/format';
+import { displayPositionLabel, formatFee } from '../../lib/format';
 
 export default function BookChapterCard({ chapter }) {
   const { settings } = useSettings();
@@ -110,7 +110,7 @@ export default function BookChapterCard({ chapter }) {
                     : 'text-muted/60 line-through decoration-line/80'
                 }
               >
-                {position.position_label}
+                {displayPositionLabel(position)}
               </span>
               <span className="flex items-center gap-2">
                 <span

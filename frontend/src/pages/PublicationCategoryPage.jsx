@@ -6,7 +6,7 @@ import useDocumentTitle from '../hooks/useDocumentTitle';
 import PageHero from '../components/public/PageHero';
 import Spinner from '../components/ui/Spinner';
 import EmptyState from '../components/ui/EmptyState';
-import { formatFee } from '../lib/format';
+import { displayPositionLabel, formatFee } from '../lib/format';
 import { useSettings } from '../context/SettingsContext';
 
 export default function PublicationCategoryPage({ category }) {
@@ -145,7 +145,7 @@ export default function PublicationCategoryPage({ category }) {
                   </div>
 
                   <div className="mt-6 flex flex-wrap gap-2">
-                    {(item.positions || []).slice(0, 4).map((pos) => (
+                    {(item.positions || []).map((pos) => (
                       <span
                         key={pos.id}
                         className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ${
@@ -156,10 +156,9 @@ export default function PublicationCategoryPage({ category }) {
                               : 'bg-slate-100 text-slate-600 ring-slate-200'
                         }`}
                       >
-                        {pos.position_label}: {pos.status === 'available' ? 'Available' : pos.status === 'pending' ? 'On Hold' : 'Booked'}
+                        {displayPositionLabel(pos)}: {pos.status === 'available' ? 'Available' : pos.status === 'pending' ? 'On Hold' : 'Booked'}
                       </span>
                     ))}
-                    {(item.positions || []).length > 4 ? <span className="text-[11px] font-semibold text-[#666666]">+{item.positions.length - 4} more</span> : null}
                   </div>
 
                   <div className="mt-auto pt-6">

@@ -11,7 +11,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useSettings } from '../../context/SettingsContext';
-import { formatMoney } from '../../lib/format';
+import { displayPositionLabel, formatMoney } from '../../lib/format';
 
 const LEVEL_STYLES = {
   SCI: 'bg-[#FFF0E5] text-[#F47721] border-[#F47721]/20',
@@ -123,7 +123,7 @@ export default function ResearchPaperCard({ paper }) {
                     : 'text-muted/60 line-through decoration-line/80'
                 }
               >
-                {position.position_label.replace(' Author', '')}
+                {displayPositionLabel(position).replace(' Author', '')}
               </span>
               <span className="flex items-center gap-1.5">
                 <span

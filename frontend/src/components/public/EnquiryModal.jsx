@@ -15,7 +15,7 @@ import { Spinner } from '../ui/Spinner';
 import api, { getErrorMessage, getFieldErrors } from '../../lib/api';
 import { useSettings } from '../../context/SettingsContext';
 import { useToast } from '../../context/ToastContext';
-import { formatFee, whatsappLink } from '../../lib/format';
+import { displayPositionLabel, formatFee, whatsappLink } from '../../lib/format';
 import { DESIGNATIONS, PUBLICATION_TYPES } from '../../lib/constants';
 
 const EMPTY_FORM = {
@@ -134,7 +134,7 @@ export default function EnquiryModal({
 
       setSuccess({
         ...response.data.data,
-        position_label: selectedPosition.position_label,
+        position_label: displayPositionLabel(selectedPosition),
         price: selectedPosition.price,
       });
       toast.success('Enquiry submitted. Your position is now held for review.');
@@ -324,7 +324,7 @@ export default function EnquiryModal({
                     >
                       <span className="flex items-center justify-between gap-2">
                         <span className={`text-xs font-semibold ${active ? 'text-white' : 'text-navy-900'}`}>
-                          {position.position_label}
+                          {displayPositionLabel(position)}
                         </span>
                         {active ? <CheckCircle2 size={15} className="text-navy-900" /> : null}
                       </span>
@@ -437,7 +437,7 @@ export default function EnquiryModal({
               <p className="text-[11px] font-bold uppercase tracking-wider text-muted">Enquiry summary</p>
               {selectedPosition ? (
                 <p className="text-sm font-bold text-navy-900">
-                  {selectedPosition.position_label} : {formatFee(selectedPosition.price, settings.currency_symbol)}
+                  {displayPositionLabel(selectedPosition)} : {formatFee(selectedPosition.price, settings.currency_symbol)}
                 </p>
               ) : null}
             </div>
